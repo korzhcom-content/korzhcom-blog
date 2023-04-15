@@ -63,7 +63,7 @@ const config = {
         title: 'Blog Korzh.com',
         logo: {
           alt: 'My Site Logo',
-          src: 'img/logo.svg',
+          src: 'img/korzh_logo.png',
         },
         items: [
           {
