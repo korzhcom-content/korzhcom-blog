@@ -20,7 +20,7 @@ jobs:
           node-version: "18"
       - name: Build Docusaurus
         run: |
-          cd docs
+#          cd docs
           npm install
           npm run build
       - name: Deploy
