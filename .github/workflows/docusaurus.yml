@@ -29,4 +29,4 @@ jobs:
           external_repository: KorzhCom/korzhcom.github.io
           publish_branch: main  # default: gh-pages
           publish_dir: ./build
-          destination_dir: website/blog
+          destination_dir: content/blog
