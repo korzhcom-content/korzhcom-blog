@@ -4,7 +4,7 @@
 
 .subscribe-form-wrapper form {
     display: flex;
-    flex-flow: row nowrap;
+    flex-flow: column nowrap;
 }
 
 .subscribe-form-wrapper input[type=email] {
@@ -15,10 +15,11 @@
 }
 
 .subscribe-form-wrapper input[type=submit] {
-    margin-left: 4px;
+    margin-top: 4px;
     border-radius: 6px;
     background: var(--ifm-color-primary);
     color: #ffffff;
     border: 1px solid var(--ifm-color-primary);
     cursor: pointer;
+    line-height: 36px;
 }

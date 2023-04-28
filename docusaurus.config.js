@@ -35,7 +35,17 @@ const config = {
   },
 
   plugins: [
-      'docusaurus-plugin-less'
+      'docusaurus-plugin-less',
+      [
+        require.resolve("@cmfcmf/docusaurus-search-local"),
+        {
+          indexDocs: false,
+          indexBlog: true,
+          indexPages: false,
+          language: "en",
+          maxSearchResults: 8,
+        }
+      ]
   ],
 
   presets: [
@@ -158,6 +168,10 @@ const config = {
             position: 'right',
             target: "_self"
           },
+          {
+            type: 'search',
+            position: 'right',
+          }
         ],
       },
       footer: {
