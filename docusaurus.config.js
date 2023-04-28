@@ -32,6 +32,10 @@ const config = {
     locales: ['en'],
   },
 
+  plugins: [
+      'docusaurus-plugin-less'
+  ],
+
   presets: [
     [
       'classic',
@@ -48,7 +52,7 @@ const config = {
           showReadingTime: true,
         },
         theme: {
-          customCss: require.resolve('./src/css/custom.css'),
+          customCss: require.resolve('./src/css/custom.less'),
         },
       }),
     ],
@@ -68,13 +72,87 @@ const config = {
         items: [
           {
             href: 'https://test.korzh.com',
-            label: 'Home',
+            label: 'HOME',
+            position: 'right',
+            target: "_self"
+          },
+          {
+            type: "dropdown",
+            label: "EASYQUERY",
+            position: "right",
+            items: [
+              {
+                label: "EASYQUERY.NET",
+                href: "https://test.korzh.com/easyquery"
+              },
+              {
+                label: "EASYREPORT STARTER KIT",
+                href: "https://test.korzh.com/easy-report-starter-kit"
+              },
+              {
+                label: "EASYQUERY.JS",
+                href: "https://test.korzh.com/easyjs"
+              },
+            ]
+          },
+          {
+            href: 'https://test.korzh.com/metroui',
+            label: 'METRO UI',
+            position: 'right',
+            target: "_self"
+          },
+          {
+            href: 'https://test.korzh.com/localizer',
+            label: 'LOCALIZER',
+            position: 'right',
+            target: "_self"
+          },
+          {
+            href: 'https://test.korzh.com/blog',
+            label: 'BLOG',
             position: 'right',
             target: "_self"
           },
           {
             href: 'https://test.korzh.com/support',
-            label: 'Support',
+            label: 'SUPPORT',
+            position: 'right',
+            target: "_self"
+          },
+          {
+            type: "dropdown",
+            label: "DOCS",
+            position: "right",
+            items: [
+              {
+                label: "EASYQUERY API",
+                href: "https://test.korzh.com/easyquery/docs/api-reference"
+              },
+              {
+                label: "EASYQUERY.NET",
+                href: "https://test.korzh.com/easyquery/docs"
+              },
+              {
+                label: "EASYQUERY.JS",
+                href: "https://test.korzh.com/easyquery/javascript/docs"
+              },
+              {
+                label: "EASYREPORT STARTER KIT",
+                href: "https://test.korzh.com/easy-report-starter-kit/docs"
+              },
+              {
+                label: "LOCALIZER",
+                href: "https://test.korzh.com/localizer/docs"
+              },
+              {
+                label: "METRO UI",
+                href: "https://test.korzh.com/metroui/docs"
+              }
+            ]
+          },
+          {
+            href: 'https://test.korzh.com/login',
+            label: 'SIGNIN',
             position: 'right',
             target: "_self"
           },
@@ -82,7 +160,52 @@ const config = {
       },
       footer: {
         style: 'dark',
-        links: [],
+        links: [
+          {
+            label: "HOME",
+            href: "#"
+          },
+          {
+            label: "EASYQUERY.NET",
+            href: "#"
+          },
+          {
+            label: "METRO UI",
+            href: "#"
+          },
+          {
+            label: "LOCALIZER",
+            href: "#"
+          },
+          {
+            label: "BLOG",
+            href: "#"
+          },
+          {
+            label: "SUPPORT",
+            href: "#"
+          },
+          {
+            label: "RESELLER FAQ",
+            href: "#"
+          },
+          {
+            label: "YOUR ACCOUNT",
+            href: "#"
+          },
+          {
+            label: "PRIVACY",
+            href: "#"
+          },
+          {
+            label: "TERMS OF USE",
+            href: "#"
+          },
+          {
+            label: "LICENSE",
+            href: "#"
+          },
+        ],
         copyright: `Copyright © ${new Date().getFullYear()} Korzh.com.`,
       },
       prism: {
