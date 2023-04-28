@@ -7,7 +7,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Blog Korzh.com',
-  tagline: 'Dinosaurs are cool',
+  tagline: 'Welcome to our Blog',
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
@@ -71,7 +71,7 @@ const config = {
         },
         items: [
           {
-            href: 'https://test.korzh.com',
+            href: '/',
             label: 'HOME',
             position: 'right',
             target: "_self"
@@ -83,38 +83,38 @@ const config = {
             items: [
               {
                 label: "EASYQUERY.NET",
-                href: "https://test.korzh.com/easyquery"
+                href: "/easyquery"
               },
               {
                 label: "EASYREPORT STARTER KIT",
-                href: "https://test.korzh.com/easy-report-starter-kit"
+                href: "/easy-report-starter-kit"
               },
               {
                 label: "EASYQUERY.JS",
-                href: "https://test.korzh.com/easyjs"
+                href: "/easyjs"
               },
             ]
           },
           {
-            href: 'https://test.korzh.com/metroui',
+            href: '/metroui',
             label: 'METRO UI',
             position: 'right',
             target: "_self"
           },
           {
-            href: 'https://test.korzh.com/localizer',
+            href: '/localizer',
             label: 'LOCALIZER',
             position: 'right',
             target: "_self"
           },
           {
-            href: 'https://test.korzh.com/blog',
+            href: '/blog',
             label: 'BLOG',
             position: 'right',
             target: "_self"
           },
           {
-            href: 'https://test.korzh.com/support',
+            href: '/support',
             label: 'SUPPORT',
             position: 'right',
             target: "_self"
@@ -126,32 +126,32 @@ const config = {
             items: [
               {
                 label: "EASYQUERY API",
-                href: "https://test.korzh.com/easyquery/docs/api-reference"
+                href: "/easyquery/docs/api-reference"
               },
               {
                 label: "EASYQUERY.NET",
-                href: "https://test.korzh.com/easyquery/docs"
+                href: "/easyquery/docs"
               },
               {
                 label: "EASYQUERY.JS",
-                href: "https://test.korzh.com/easyquery/javascript/docs"
+                href: "/easyquery/javascript/docs"
               },
               {
                 label: "EASYREPORT STARTER KIT",
-                href: "https://test.korzh.com/easy-report-starter-kit/docs"
+                href: "/easy-report-starter-kit/docs"
               },
               {
                 label: "LOCALIZER",
-                href: "https://test.korzh.com/localizer/docs"
+                href: "/localizer/docs"
               },
               {
                 label: "METRO UI",
-                href: "https://test.korzh.com/metroui/docs"
+                href: "/metroui/docs"
               }
             ]
           },
           {
-            href: 'https://test.korzh.com/login',
+            href: '/login',
             label: 'SIGNIN',
             position: 'right',
             target: "_self"
@@ -163,31 +163,31 @@ const config = {
         links: [
           {
             label: "HOME",
-            href: "#"
+            href: "/"
           },
           {
-            label: "EASYQUERY.NET",
-            href: "#"
+            label: "EASYQUERY",
+            href: "/easyquery"
           },
           {
             label: "METRO UI",
-            href: "#"
+            href: "/metroui"
           },
           {
             label: "LOCALIZER",
-            href: "#"
+            href: "/localizer"
           },
           {
             label: "BLOG",
-            href: "#"
+            href: "/blog"
           },
           {
             label: "SUPPORT",
-            href: "#"
+            href: "/support"
           },
           {
             label: "RESELLER FAQ",
-            href: "#"
+            href: "/resellers"
           },
           {
             label: "YOUR ACCOUNT",
@@ -195,15 +195,15 @@ const config = {
           },
           {
             label: "PRIVACY",
-            href: "#"
+            href: "/privacy"
           },
           {
             label: "TERMS OF USE",
-            href: "#"
+            href: "/terms"
           },
           {
             label: "LICENSE",
-            href: "#"
+            href: "/license"
           },
         ],
         copyright: `Copyright © ${new Date().getFullYear()} Korzh.com.`,
