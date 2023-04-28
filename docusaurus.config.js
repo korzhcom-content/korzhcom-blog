@@ -4,6 +4,8 @@
 const lightCodeTheme = require('prism-react-renderer/themes/github');
 const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 
+const siteUrl = `https://test.korzh.com`
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Blog Korzh.com',
@@ -11,7 +13,7 @@ const config = {
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
-  url: 'https://test.korzh.com',
+  url: siteUrl,
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/blog',
@@ -71,7 +73,7 @@ const config = {
         },
         items: [
           {
-            href: '/',
+            href: `${siteUrl}`,
             label: 'HOME',
             position: 'right',
             target: "_self"
@@ -83,38 +85,38 @@ const config = {
             items: [
               {
                 label: "EASYQUERY.NET",
-                href: "/easyquery"
+                href: `${siteUrl}/easyquery`
               },
               {
                 label: "EASYREPORT STARTER KIT",
-                href: "/easy-report-starter-kit"
+                href: `${siteUrl}/easy-report-starter-kit`
               },
               {
                 label: "EASYQUERY.JS",
-                href: "/easyjs"
+                href: `${siteUrl}/easyjs`
               },
             ]
           },
           {
-            href: '/metroui',
+            href: `${siteUrl}/metroui`,
             label: 'METRO UI',
             position: 'right',
             target: "_self"
           },
           {
-            href: '/localizer',
+            href: `${siteUrl}/localizer`,
             label: 'LOCALIZER',
             position: 'right',
             target: "_self"
           },
           {
-            href: '/blog',
+            href: `${siteUrl}/blog`,
             label: 'BLOG',
             position: 'right',
             target: "_self"
           },
           {
-            href: '/support',
+            href: `${siteUrl}/support`,
             label: 'SUPPORT',
             position: 'right',
             target: "_self"
@@ -126,32 +128,32 @@ const config = {
             items: [
               {
                 label: "EASYQUERY API",
-                href: "/easyquery/docs/api-reference"
+                href: `${siteUrl}/easyquery/docs/api-reference`
               },
               {
                 label: "EASYQUERY.NET",
-                href: "/easyquery/docs"
+                href: `${siteUrl}/easyquery/docs`
               },
               {
                 label: "EASYQUERY.JS",
-                href: "/easyquery/javascript/docs"
+                href: `${siteUrl}/easyquery/javascript/docs`
               },
               {
                 label: "EASYREPORT STARTER KIT",
-                href: "/easy-report-starter-kit/docs"
+                href: `${siteUrl}/easy-report-starter-kit/docs`
               },
               {
                 label: "LOCALIZER",
-                href: "/localizer/docs"
+                href: `${siteUrl}/localizer/docs`
               },
               {
                 label: "METRO UI",
-                href: "/metroui/docs"
+                href: `${siteUrl}/metroui/docs`
               }
             ]
           },
           {
-            href: '/login',
+            href: `${siteUrl}/login`,
             label: 'SIGNIN',
             position: 'right',
             target: "_self"
@@ -163,31 +165,31 @@ const config = {
         links: [
           {
             label: "HOME",
-            href: "/"
+            href: `${siteUrl}`
           },
           {
             label: "EASYQUERY",
-            href: "/easyquery"
+            href: `${siteUrl}/easyquery`
           },
           {
             label: "METRO UI",
-            href: "/metroui"
+            href: `${siteUrl}/metroui`
           },
           {
             label: "LOCALIZER",
-            href: "/localizer"
+            href: `${siteUrl}/localizer`
           },
           {
             label: "BLOG",
-            href: "/blog"
+            href: `${siteUrl}/blog`
           },
           {
             label: "SUPPORT",
-            href: "/support"
+            href: `${siteUrl}/support`
           },
           {
             label: "RESELLER FAQ",
-            href: "/resellers"
+            href: `${siteUrl}/resellers`
           },
           {
             label: "YOUR ACCOUNT",
@@ -195,15 +197,15 @@ const config = {
           },
           {
             label: "PRIVACY",
-            href: "/privacy"
+            href: `${siteUrl}/privacy`
           },
           {
             label: "TERMS OF USE",
-            href: "/terms"
+            href: `${siteUrl}/terms`
           },
           {
             label: "LICENSE",
-            href: "/license"
+            href: `${siteUrl}/license`
           },
         ],
         copyright: `Copyright © ${new Date().getFullYear()} Korzh.com.`,
