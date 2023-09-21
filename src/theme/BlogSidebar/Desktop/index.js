@@ -32,7 +32,7 @@ export default function BlogSidebarDesktop({sidebar}) {
             </li>
           ))}
         </ul>
-        <SubscribeForm/>
+        {/*<SubscribeForm/>*/}
       </nav>
     </aside>
   );

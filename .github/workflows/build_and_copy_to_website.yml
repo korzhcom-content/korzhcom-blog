@@ -20,7 +20,7 @@ jobs:
           node-version: "18"
       - name: Build Docusaurus
         run: |
-          npm install
+          npm install  --legacy-peer-deps
           npm run build
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3

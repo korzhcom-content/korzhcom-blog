@@ -1,8 +1,8 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const lightCodeTheme = require('prism-react-renderer/themes/github');
-const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const lightCodeTheme = require('prism-react-renderer').themes.github;
+const darkCodeTheme = require('prism-react-renderer').themes.dracula;
 
 const siteUrl = `https://test.korzh.com`
 
@@ -222,7 +222,7 @@ const config = {
             href: `${siteUrl}/license`
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Korzh.com.`,
+        copyright: `Copyright © 1998-${new Date().getFullYear()} Korzh.com.`,
       },
       prism: {
         theme: lightCodeTheme,
