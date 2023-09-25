@@ -4,7 +4,7 @@
 const lightCodeTheme = require('prism-react-renderer').themes.github;
 const darkCodeTheme = require('prism-react-renderer').themes.dracula;
 
-const siteUrl = `https://test.korzh.com`
+const siteUrl = `https://korzh.com`
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -59,8 +59,8 @@ const config = {
           blogTitle: `Korzh.com Blog`,
           blogDescription: `Korzh.com Blog`,
           postsPerPage: 10,
-          blogSidebarTitle: "Recent posts",
-          blogSidebarCount: 5,
+          blogSidebarTitle: "All Posts",
+          blogSidebarCount: 'ALL',
           showReadingTime: true,
         },
         theme: {
@@ -98,12 +98,12 @@ const config = {
                 href: `${siteUrl}/easyquery`
               },
               {
-                label: "EASYREPORT STARTER KIT",
-                href: `${siteUrl}/easy-report-starter-kit`
+                label: "EASYQUERY.JS",
+                href: `${siteUrl}/easyquery/javascript`
               },
               {
-                label: "EASYQUERY.JS",
-                href: `${siteUrl}/easyjs`
+                label: "EASYREPORT STARTER KIT",
+                href: `${siteUrl}/easy-report-starter-kit`
               },
             ]
           },
@@ -137,10 +137,6 @@ const config = {
             position: "right",
             items: [
               {
-                label: "EASYQUERY API",
-                href: `${siteUrl}/easyquery/docs/api-reference`
-              },
-              {
                 label: "EASYQUERY.NET",
                 href: `${siteUrl}/easyquery/docs`
               },
@@ -158,13 +154,13 @@ const config = {
               },
               {
                 label: "METRO UI",
-                href: `${siteUrl}/metroui/docs`
+                href: `https://metroui.org.ua/intro.html`
               }
             ]
           },
           {
-            href: `${siteUrl}/login`,
-            label: 'SIGNIN',
+            href: `${siteUrl}/account`,
+            label: 'ACCOUNT',
             position: 'right',
             target: "_self"
           },
@@ -207,7 +203,7 @@ const config = {
           },
           {
             label: "YOUR ACCOUNT",
-            href: "#"
+            href: `${siteUrl}/account`
           },
           {
             label: "PRIVACY",
