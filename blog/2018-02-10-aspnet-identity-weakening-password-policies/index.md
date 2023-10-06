@@ -9,10 +9,10 @@ slug: aspnet-identity-weakening-password-policies
 ![](password-weak.jpg)
 
 This is the second article in a series of articles about ASP.NET Core Identity.
-You can find the first one [here]({{ 'ancid05' | internal_path }}).
+You can find the first one [here](../2019-05-07-add-extra-user-claims-aspnet-core-webapp/index.md).
 
 ## Problem
-Let's suppose you created a new ASP.NET Core with the default Authentication (like in [previous article]({{ 'blog~__rt-md5b505xps82~_aspnet-identity-store-user-data-in-claims' | internal_path }})).
+Let's suppose you created a new ASP.NET Core with the default Authentication (like in [previous article](../2018-01-22-ASP-NET-Identity-Use-claims-to-store-additional-users-data/index.md)).
 Then you run it and try to register a new user. On the registration form, we need to enter a password.
 Since we need to register a user for testing purposes first of all - we don't want to make the password too complicated. We'd prefer to keep it simple and easy-to-remember (in the end - it's not a production-mode system!)
 

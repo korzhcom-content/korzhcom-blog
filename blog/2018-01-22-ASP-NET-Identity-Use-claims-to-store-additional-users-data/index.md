@@ -9,7 +9,7 @@ slug: aspnet-identity-store-user-data-in-claims
 ![](auth-claims-01.png)
 
 > __NB__: The solution presented in this article will work in version 2.0 of ASP.NET Core only!    
-> If you use a newer version of ASP.NET Core (e.g. 2.2) - here is a [new post on the same topic]({{ 'ancid05' | internal_path}}).
+> If you use a newer version of ASP.NET Core (e.g. 2.2) - here is a [new post on the same topic](../2019-05-07-add-extra-user-claims-aspnet-core-webapp/index.md).
 
 ## Introduction
 With this post, we start a series of articles that describe the different aspects of using ASP.NET Identity in your ASP.NET (Core) applications.
