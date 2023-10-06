@@ -1,7 +1,6 @@
 ---
 title: Using TypeScript with WebPack in ASP.NET Core projects
 tags: ["ASP-NET-CORE", "JAVASCRIPT", "TYPESCRIPT"]
-authors: ["korzh", "melnalex"]
 slug: typescript-webpack-aspnetcore
 ---
 

@@ -1,7 +1,6 @@
 ---
 title: ASP.NET Core default project structure explained (part 2)
 tags: ["ASP-NET-CORE", "PROJECT-TEMPLATE"]
-authors: ["korzh", "melnalex"]
 slug: asp-net-core-project-structure-explained-part2
 ---
 

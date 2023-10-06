@@ -1,7 +1,6 @@
 ---
 title: ASP.NET Identity - Weakening password policies
 tags: ["ASP-NET-CORE", "ASP-NET-IDENTITY", "PASSWORD"]
-authors: ["korzh", "melnalex"]
 slug: aspnet-identity-weakening-password-policies
 ---
 

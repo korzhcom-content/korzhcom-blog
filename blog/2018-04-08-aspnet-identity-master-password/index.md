@@ -1,7 +1,6 @@
 ---
 title: ASP.NET Identity - Adding master password
 tags: ["ASP-NET-CORE", "ASP-NET-IDENTITY", "PASSWORD-HASHER"]
-authors: ["korzh", "melnalex"]
 slug: aspnet-identity-master-password
 ---
 

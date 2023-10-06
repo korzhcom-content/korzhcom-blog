@@ -1,7 +1,6 @@
 ---
 title: .NET vs. Java - Which Platform Is Better for Your Software Developer Career?
 tags: ["NET", "JAVA", "PROGRAMMING"]
-authors: ["korzh", "melnalex"]
 slug: dotnet-vs-java-what-development-platform-better
 ---
 

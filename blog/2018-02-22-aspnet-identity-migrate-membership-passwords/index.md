@@ -1,7 +1,6 @@
 ---
 title: ASP.NET Identity - Migrating users' passwords from ASP.NET Membership
 tags: ["ASP-NET-CORE", "ASP-NET-IDENTITY", "ASP-NET_MEMBERSHIP"]
-authors: ["korzh", "melnalex"]
 slug: aspnet-identity-migrate-membership-passwords
 ---
 

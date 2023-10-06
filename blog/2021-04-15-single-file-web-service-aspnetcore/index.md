@@ -1,7 +1,6 @@
 ---
 title: Single-file web API services with .NET 5 and ASP.NET Core
 tags: ["ASP-NET-CORE", "WEB-SERVICE", "TOP-LEVEL-STATEMENTS"]
-authors: ["korzh", "melnalex"]
 slug: single-file-web-service-aspnetcore
 ---
 

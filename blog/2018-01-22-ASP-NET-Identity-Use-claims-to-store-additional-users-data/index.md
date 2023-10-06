@@ -1,7 +1,6 @@
 ---
 title: ASP.NET Identity - Use claims to store additional user's data
 tags: ["ASP-NET-CORE", "ASP-NET-IDENTITY", "CLAIMS"]
-authors: ["korzh", "melnalex"]
 slug: aspnet-identity-store-user-data-in-claims
 ---
 

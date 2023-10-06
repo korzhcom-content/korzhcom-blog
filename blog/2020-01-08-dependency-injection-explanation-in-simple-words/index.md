@@ -1,7 +1,6 @@
 ---
 title: Dependency Injection Put Simply
 tags: ["PROGRAMMING", "DEPENDENCY-INJECTION"]
-authors: ["korzh", "melnalex"]
 slug: dependency-injection-explanation-in-simple-words
 ---
 

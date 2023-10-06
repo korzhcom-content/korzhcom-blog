@@ -1,7 +1,6 @@
 ---
 title: Add extra user claims in ASP.NET Core webapp
 tags: ["ASP-NET-CORE", "ASP-NET-IDENTITY", "CLAIMS"]
-authors: ["korzh", "melnalex"]
 slug: add-extra-user-claims-aspnet-core-webapp
 ---
 

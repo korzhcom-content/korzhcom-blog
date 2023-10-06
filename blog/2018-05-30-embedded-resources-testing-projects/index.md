@@ -1,7 +1,6 @@
 ---
 title: Using embedded resources in testing projects
 tags: ["UNIT-TESTING", "INTEGRATION-TESTS", "RESOURCES"]
-authors: ["korzh", "melnalex"]
 slug: embedded-resources-testing-projects
 ---
 

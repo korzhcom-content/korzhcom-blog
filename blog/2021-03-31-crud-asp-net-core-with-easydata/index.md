@@ -1,7 +1,6 @@
 ---
 title: CRUD operations in ASP.NET Core with EasyData library
 tags: ["ASP-NET-CORE", "ENTITY-FRAMEWORK", "JAVASCRIPT", "CRUD", "PAGING", "DATA-FILTERING"]
-authors: ["korzh", "melnalex"]
 slug: crud-asp-net-core-with-easydata
 ---
 
