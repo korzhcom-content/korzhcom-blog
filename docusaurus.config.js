@@ -8,7 +8,7 @@ const siteUrl = `https://korzh.com`
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Blog Korzh.com',
+  title: "Korzh's Blog",
   tagline: 'Welcome to our Blog',
   favicon: 'img/favicon.ico',
 
@@ -56,8 +56,8 @@ const config = {
         docs: false,
         blog: {
           routeBasePath: '/',
-          blogTitle: `Korzh.com Blog`,
-          blogDescription: `Korzh.com Blog`,
+          blogTitle: `Korzh's Blog`,
+          blogDescription: `Korzh's Blog`,
           postsPerPage: 10,
           blogSidebarTitle: "All Posts",
           blogSidebarCount: 'ALL',
@@ -76,91 +76,15 @@ const config = {
       // Replace with your project's social card
       image: 'img/korzh-docs-social-card.jpg',
       navbar: {
-        title: 'Blog Korzh.com',
+        title: 'Korzh\'s Blog',
         logo: {
-          alt: 'My Site Logo',
+          alt: "Korzh\'s Blog logo",
           src: 'img/korzh_logo.png',
         },
         items: [
           {
             href: `${siteUrl}`,
-            label: 'HOME',
-            position: 'right',
-            target: "_self"
-          },
-          {
-            type: "dropdown",
-            label: "EASYQUERY",
-            position: "right",
-            items: [
-              {
-                label: "EASYQUERY.NET",
-                href: `${siteUrl}/easyquery`
-              },
-              {
-                label: "EASYQUERY.JS",
-                href: `${siteUrl}/easyquery/javascript`
-              },
-              {
-                label: "EASYREPORT STARTER KIT",
-                href: `${siteUrl}/easy-report-starter-kit`
-              },
-            ]
-          },
-          {
-            href: `${siteUrl}/metroui`,
-            label: 'METRO UI',
-            position: 'right',
-            target: "_self"
-          },
-          {
-            href: `${siteUrl}/localizer`,
-            label: 'LOCALIZER',
-            position: 'right',
-            target: "_self"
-          },
-          {
-            href: `${siteUrl}/blog`,
-            label: 'BLOG',
-            position: 'right',
-            target: "_self"
-          },
-          {
-            href: `${siteUrl}/support`,
-            label: 'SUPPORT',
-            position: 'right',
-            target: "_self"
-          },
-          {
-            type: "dropdown",
-            label: "DOCS",
-            position: "right",
-            items: [
-              {
-                label: "EASYQUERY.NET",
-                href: `${siteUrl}/easyquery/docs`
-              },
-              {
-                label: "EASYQUERY.JS",
-                href: `${siteUrl}/easyquery/javascript/docs`
-              },
-              {
-                label: "EASYREPORT STARTER KIT",
-                href: `${siteUrl}/easy-report-starter-kit/docs`
-              },
-              {
-                label: "LOCALIZER",
-                href: `${siteUrl}/localizer/docs`
-              },
-              {
-                label: "METRO UI",
-                href: `https://metroui.org.ua/intro.html`
-              }
-            ]
-          },
-          {
-            href: `${siteUrl}/account`,
-            label: 'ACCOUNT',
+            label: 'Back to Korzh.com',
             position: 'right',
             target: "_self"
           },

@@ -10,7 +10,7 @@ slug: aspnet-identity-migrate-membership-passwords
 ![](user-data-migrate.png)
 
 This is a third part of the series of articles about some not-so-well-known features and tricks in ASP.NET Identity.
-Here are you can find the [first]({{ 'ancid05' | internal_path }}) and the [second]({{ 'ancid02' | internal_path }}) parts.
+Here are you can find the [first](../2018-04-08-aspnet-identity-master-password/index.md) and the [second](../2018-01-22-ASP-NET-Identity-Use-claims-to-store-additional-users-data/index.md) parts.
 
 ## Problem
 
