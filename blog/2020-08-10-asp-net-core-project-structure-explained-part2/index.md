@@ -8,7 +8,7 @@ slug: asp-net-core-project-structure-explained-part2
 
 ![](computer-coffee-02.jpg)
 
-> This is the second part of the article, where we take apart the default ASP.NET Core solution template piece by piece and try to explain the purpose of each part and how exactly it works. You can consider it as a reference where you can check why a particular part was added to your project and find a link to the relevant documentation that explains it in detail.
+> This is the second part of the [article](asp-net-core-default-project-structure-explained-part-1), where we take apart the default ASP.NET Core solution template piece by piece and try to explain the purpose of each part and how exactly it works. You can consider it as a reference where you can check why a particular part was added to your project and find a link to the relevant documentation that explains it in detail.
 
 ## Startup class
 
