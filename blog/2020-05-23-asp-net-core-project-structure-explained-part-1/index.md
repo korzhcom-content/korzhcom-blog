@@ -1,7 +1,7 @@
 ---
 title: ASP.NET Core default project structure explained (part 1)
 tags: ["ASP-NET-CORE", "JAVASCRIPT", "TYPESCRIPT"]
-slug: asp-net-core-default-project-structure-explained-part-1
+slug: asp-net-core-project-structure-explained-part-1
 ---
 
 # ASP.NET Core default project structure explained (part 1)
