@@ -8,147 +8,147 @@ const siteUrl = `https://korzh.com`
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: "Korzh's Blog",
-  tagline: 'Welcome to our Blog',
-  favicon: 'img/favicon.ico',
+    title: "Korzh's Blog",
+    tagline: 'Welcome to our Blog',
+    favicon: 'img/favicon.ico',
 
-  // Set the production url of your site here
-  url: siteUrl,
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/blog',
+    // Set the production url of your site here
+    url: siteUrl,
+    // Set the /<baseUrl>/ pathname under which your site is served
+    // For GitHub pages deployment, it is often '/<projectName>/'
+    baseUrl: '/blog',
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'korzh.com', // Usually your GitHub org/user name.
-  projectName: 'korzh-blog', // Usually your repo name.
+    // GitHub pages deployment config.
+    // If you aren't using GitHub pages, you don't need these.
+    organizationName: 'korzh.com', // Usually your GitHub org/user name.
+    projectName: 'korzh-blog', // Usually your repo name.
 
-  onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
+    onBrokenLinks: 'warn',
+    onBrokenMarkdownLinks: 'warn',
 
-  // Even if you don't use internalization, you can use this field to set useful
-  // metadata like html lang. For example, if your site is Chinese, you may want
-  // to replace "en" with "zh-Hans".
-  i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
-  },
+    // Even if you don't use internalization, you can use this field to set useful
+    // metadata like html lang. For example, if your site is Chinese, you may want
+    // to replace "en" with "zh-Hans".
+    i18n: {
+        defaultLocale: 'en',
+        locales: ['en'],
+    },
 
-  plugins: [
-      'docusaurus-plugin-less',
-      [
-        require.resolve("@cmfcmf/docusaurus-search-local"),
-        {
-          indexDocs: false,
-          indexBlog: true,
-          indexPages: false,
-          language: "en",
-          maxSearchResults: 8,
-        }
-      ]
-  ],
-
-  presets: [
-    [
-      'classic',
-      /** @type {import('@docusaurus/preset-classic').Options} */
-      ({
-        docs: false,
-        blog: {
-          routeBasePath: '/',
-          blogTitle: `Korzh's Blog`,
-          blogDescription: `Korzh's Blog`,
-          postsPerPage: 10,
-          blogSidebarTitle: "All Posts",
-          blogSidebarCount: 'ALL',
-          showReadingTime: true,
-        },
-        theme: {
-          customCss: require.resolve('./src/css/custom.less'),
-        },
-      }),
+    plugins: [
+        'docusaurus-plugin-less',
+        [
+            require.resolve("@cmfcmf/docusaurus-search-local"),
+            {
+                indexDocs: false,
+                indexBlog: true,
+                indexPages: false,
+                language: "en",
+                maxSearchResults: 8,
+            }
+        ]
     ],
-  ],
 
-  themeConfig:
+    presets: [
+        [
+            'classic',
+            /** @type {import('@docusaurus/preset-classic').Options} */
+            ({
+                docs: false,
+                blog: {
+                    routeBasePath: '/',
+                    blogTitle: `Korzh's Blog`,
+                    blogDescription: `Korzh's Blog`,
+                    postsPerPage: 10,
+                    blogSidebarTitle: "All Posts",
+                    blogSidebarCount: 'ALL',
+                    showReadingTime: true,
+                },
+                theme: {
+                    customCss: require.resolve('./src/css/custom.less'),
+                },
+            }),
+        ],
+    ],
+
+    themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
-    ({
-      // Replace with your project's social card
-      image: 'img/korzh-docs-social-card.jpg',
-      navbar: {
-        title: 'Korzh\'s Blog',
-        logo: {
-          alt: "Korzh\'s Blog logo",
-          src: 'img/korzh_logo.png',
-        },
-        items: [
-          {
-            href: `${siteUrl}`,
-            label: 'Back to Korzh.com',
-            position: 'right',
-            target: "_self"
-          },
-          {
-            type: 'search',
-            position: 'right',
-          }
-        ],
-      },
-      footer: {
-        style: 'dark',
-        links: [
-          {
-            label: "HOME",
-            href: `${siteUrl}`
-          },
-          {
-            label: "EASYQUERY",
-            href: `${siteUrl}/easyquery`
-          },
-          {
-            label: "METRO UI",
-            href: `${siteUrl}/metroui`
-          },
-          {
-            label: "LOCALIZER",
-            href: `${siteUrl}/localizer`
-          },
-          {
-            label: "BLOG",
-            href: `${siteUrl}/blog`
-          },
-          {
-            label: "SUPPORT",
-            href: `${siteUrl}/support`
-          },
-          {
-            label: "RESELLER FAQ",
-            href: `${siteUrl}/resellers`
-          },
-          {
-            label: "YOUR ACCOUNT",
-            href: `${siteUrl}/account`
-          },
-          {
-            label: "PRIVACY",
-            href: `${siteUrl}/privacy`
-          },
-          {
-            label: "TERMS OF USE",
-            href: `${siteUrl}/terms`
-          },
-          {
-            label: "LICENSE",
-            href: `${siteUrl}/license`
-          },
-        ],
-        copyright: `Copyright © 1998-${new Date().getFullYear()} Korzh.com.`,
-      },
-      prism: {
-        theme: lightCodeTheme,
-        darkTheme: darkCodeTheme,
-      },
-    }),
+        ({
+            // Replace with your project's social card
+            image: 'img/korzh-docs-social-card.jpg',
+            navbar: {
+                title: 'Korzh\'s Blog',
+                logo: {
+                    alt: "Korzh\'s Blog logo",
+                    src: 'img/korzh_logo.png',
+                },
+                items: [
+                    {
+                        href: `${siteUrl}`,
+                        label: 'Back to Korzh.com',
+                        position: 'right',
+                        target: "_self"
+                    },
+                    {
+                        type: 'search',
+                        position: 'right',
+                    }
+                ],
+            },
+            footer: {
+                style: 'dark',
+                links: [
+                    {
+                        label: "HOME",
+                        href: `${siteUrl}`
+                    },
+                    {
+                        label: "EASYQUERY",
+                        href: `${siteUrl}/easyquery`
+                    },
+                    {
+                        label: "METRO UI",
+                        href: `${siteUrl}/metroui`
+                    },
+                    {
+                        label: "LOCALIZER",
+                        href: `${siteUrl}/localizer`
+                    },
+                    {
+                        label: "BLOG",
+                        href: `${siteUrl}/blog`
+                    },
+                    {
+                        label: "SUPPORT",
+                        href: `${siteUrl}/support`
+                    },
+                    {
+                        label: "RESELLER FAQ",
+                        href: `${siteUrl}/resellers`
+                    },
+                    {
+                        label: "YOUR ACCOUNT",
+                        href: `${siteUrl}/account`
+                    },
+                    {
+                        label: "PRIVACY",
+                        href: `${siteUrl}/privacy`
+                    },
+                    {
+                        label: "TERMS OF USE",
+                        href: `${siteUrl}/terms`
+                    },
+                    {
+                        label: "LICENSE",
+                        href: `${siteUrl}/license`
+                    },
+                ],
+                copyright: `Copyright © 1998-${new Date().getFullYear()} Korzh.com.`,
+            },
+            prism: {
+                theme: lightCodeTheme,
+                darkTheme: darkCodeTheme,
+            },
+        }),
 };
 
 module.exports = config;

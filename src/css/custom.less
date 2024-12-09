@@ -83,3 +83,40 @@
 .navbar__title {
   font-size: 24px;
 }
+
+.slider__slide {
+  background: #ad3773;
+  color: #ffffff;
+  padding: 1rem;
+  border-radius: 10px;
+  height: 100%;
+  
+  .slider__slide-text {
+    font-size: 24px;
+    text-align: center;
+  }
+  
+  .slider__slide-action {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 10px;
+    margin-top: 24px;
+    font-size: 18px;
+    font-weight: bold;
+    background: #fff;
+    color: #191919;
+    border: 2px solid #ffffff;
+    border-radius: 32px;
+    text-align: center;
+  }
+}
+
+.slick-dots li button {
+  &::before {
+    color: #ad3773;
+    content: "⬜"!important;
+    font-size: 32px;
+    background: #ad3773;
+  }
+}
