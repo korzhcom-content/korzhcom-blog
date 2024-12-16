@@ -31,7 +31,7 @@ export default function () {
     
             <div className="slider__slide">
                 <div className="slider__slide-text">
-                    Adaptive CRUD for ASP.NET Core web apps. 10 minutes to set up. Open-source!
+                    Don't build reporting functionality from scratch. Use our ready-made solution template for ASP.NET Core!
                 </div>
                 <div>
                     <a className="slider__slide-action" href="https://korzh.com/easy-report-starter-kit?utm_source=blog&utm_medium=content&utm_campaign=kblog_banner">

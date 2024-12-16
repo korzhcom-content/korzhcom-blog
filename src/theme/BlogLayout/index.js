@@ -20,7 +20,7 @@ export default function BlogLayout(props) {
                         {children}
                     </main>
                     {!toc &&
-                        <div className="col col--3">
+                        <div className="col col--3" style={{padding: 0}}>
                             <AdvertSlider/>
                         </div>
                     }
