@@ -1,4 +1,4 @@
-name: docusaurus
+name: docusaurus_dev
 
 on:
   push:
