@@ -87,6 +87,8 @@ app.MapEasyQuery(options => {
 
 The view finds its widgets by ID, so the four `<div>`s can sit anywhere in your own layout and take your own CSS: the entity list, the column picker, the condition editor and the result grid.
 
+![The query builder inside an existing app's layout: the fields, the columns, two conditions and the result, which holds only the signed-in sales rep's orders](./query-builder.png)
+
 
 ### 4. Keep users inside their permissions
 
