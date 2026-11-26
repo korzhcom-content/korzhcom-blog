@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the blog
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Set up Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -34,7 +34,7 @@ jobs:
 
       - name: Check out the website
         if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'master')
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: korzhcom-content/korzhcom-website
           ref: ${{ github.ref_name == 'master' && 'main' || 'dev' }}
