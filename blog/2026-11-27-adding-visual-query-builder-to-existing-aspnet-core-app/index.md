@@ -75,19 +75,20 @@ app.MapEasyQuery(options => {
 <div id="ResultPanel"></div>
 
 <script src="https://cdn.korzh.com/eq/7.5.1/eq.enterprise.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     window.addEventListener('DOMContentLoaded', function () {
         const view = new easyquery.ui.AdvancedSearchView();
         view.getContext()
             .useEndpoint('/api/easyquery')
             .useEnterprise(function () {
-                view.init({ loadModelOnStart: true });
+                view.init({ loadModelOnStart: true, result: { showChart: true } });
             });
     });
 </script>
 ```
 
-The view finds its widgets by ID, so the four `<div>`s can sit anywhere in your own layout and take your own CSS: the entity list, the column picker, the condition editor and the result grid.
+The view finds its widgets by ID, so the four `<div>`s can sit anywhere in your own layout and take your own CSS: the entity list, the column picker, the condition editor and the result grid. With Chart.js on the page and `showChart` set, the result panel also draws a chart of the result, as in the picture below.
 
 ![The query builder inside an existing app's layout: two conditions, sales summed per customer, and a column chart of the result, which holds only the signed-in sales rep's orders](./query-builder.png)
 
