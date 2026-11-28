@@ -183,4 +183,4 @@ options.UseDefaultAuthProvider(provider => {
 - **See it first.** The live demos show the same widgets on a sample database: [advanced search](https://demo.korzh.com/advanced-search), [ad-hoc reporting](https://demo.korzh.com/adhoc-reporting) and [data filtering](https://demo.korzh.com/data-filtering).
 - **Run it on your machine.** There is one sample repository per platform at [github.com/easyquery](https://github.com/easyquery); the [ASP.NET Core Razor sample](https://github.com/easyquery/eq-samples-aspnetcore-razor-mvc) is closest to this article, and its README says how to point it at your own database.
 - **Read more.** [Getting started with ASP.NET Core](https://korzh.com/easyquery/docs/getting-started/asp-net-core) in the EasyQuery documentation.
-- **Try it in your app.** The [EasyQuery page](https://korzh.com/easyquery) has the editions and a free trial key.
+- **Try it in your app.** The [EasyQuery page](https://korzh.com/easyquery) has more information on editions and licensing. You can get a trial key the first time you run your app.
