@@ -34,18 +34,11 @@ const config = {
         locales: ['en'],
     },
 
+    // Search is hidden until the move to Astro brings Pagefind: the local search
+    // plugin requested an index the build never produced (404), so the box never
+    // returned results.
     plugins: [
         'docusaurus-plugin-less',
-        [
-            require.resolve("@cmfcmf/docusaurus-search-local"),
-            {
-                indexDocs: false,
-                indexBlog: true,
-                indexPages: false,
-                language: "en",
-                maxSearchResults: 8,
-            }
-        ]
     ],
 
     presets: [
@@ -65,6 +58,11 @@ const config = {
                 },
                 theme: {
                     customCss: require.resolve('./src/css/custom.less'),
+                },
+                // The same Google Tag Manager container as korzh.com (it carries GA4).
+                // Docusaurus adds it to production builds only.
+                googleTagManager: {
+                    containerId: 'GTM-KWL8N67',
                 },
             }),
         ],
@@ -88,10 +86,6 @@ const config = {
                         position: 'right',
                         target: "_self"
                     },
-                    {
-                        type: 'search',
-                        position: 'right',
-                    }
                 ],
             },
             footer: {
@@ -104,10 +98,6 @@ const config = {
                     {
                         label: "EASYQUERY",
                         href: `${siteUrl}/easyquery`
-                    },
-                    {
-                        label: "METRO UI",
-                        href: `${siteUrl}/metroui`
                     },
                     {
                         label: "LOCALIZER",
