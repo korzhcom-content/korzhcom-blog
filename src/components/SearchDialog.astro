@@ -1,0 +1,15 @@
+---
+// The search box. Results come from Pagefind, whose index is built after `astro build`
+// (`pagefind --site dist`), so search works in the built site and `npm run preview`,
+// not in `npm run dev`.
+---
+
+<dialog class="search-dialog" id="search" aria-label="Search">
+    <div class="sd-input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off" spellcheck="false" />
+        <form method="dialog"><button class="icon-btn" aria-label="Close">✕</button></form>
+    </div>
+    <ul class="sd-results" role="listbox" aria-label="Results"></ul>
+    <div class="sd-foot"><span>↑↓ to move · Enter to open · Esc to close</span><span>Search by Pagefind</span></div>
+</dialog>

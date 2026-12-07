@@ -1,41 +1,56 @@
-# Website
+# korzh.com blog
 
-This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+The source of [korzh.com/blog](https://korzh.com/blog), built with [Astro](https://astro.build/)
+and searched with [Pagefind](https://pagefind.app/).
 
-### Installation
+## Commands
 
-```
-$ yarn
-```
+Node 22 or newer.
 
-### Local Development
+| Command | What it does |
+|---------|--------------|
+| `npm ci` | Install the dependencies |
+| `npm run dev` | Dev server at `http://localhost:4321/blog/` (no search: Pagefind indexes the build) |
+| `npm run build` | Build into `dist/` and index it with Pagefind |
+| `npm run preview` | Serve the build, search included, at `http://localhost:4321/blog/` |
+| `npm run check:urls` | After a build: check that every URL the blog ever published still exists |
 
-```
-$ yarn start
-```
+## Writing a post
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+A post is a folder `src/content/blog/YYYY-MM-DD-some-slug/` with an `index.md` and its images:
 
-### Build
+```markdown
+---
+title: "How to …"
+description: "One or two sentences for search results and social cards (120–160 characters)."
+date: 2026-12-07
+slug: how-to-something          # the URL: korzh.com/blog/how-to-something
+authors: [korzh]                # keys from src/content/authors.yml
+tags: [EASYQUERY, ASP-NET-CORE] # labels in src/data/tags.ts
+image: ./cover.png              # the cover; also the social card
+imageAlt: "What the cover shows"
+product: easyquery              # easyquery | localizer: which product the promos show
+draft: false
+---
 
-```
-$ yarn build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-### Deployment
-
-Using SSH:
-
-```
-$ USE_SSH=true yarn deploy
-```
-
-Not using SSH:
-
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
+Text. Don't repeat the cover image in the body.
 ```
 
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+- Code blocks are rendered by Expressive Code: ```` ```csharp title="Program.cs" ```` adds a file name.
+- The promos come from `src/data/promos.mjs`. The side rail, the inline block before the first `##`
+  heading and the "Next steps" box are added automatically from `product`; nothing goes in the text.
+- `description` is required: the build fails without it.
+
+## Deployment
+
+`.github/workflows/build-and-deploy.yml` builds the blog, runs `check:urls` and copies `dist/` into
+`source/blog/` of the [korzhcom-website](https://github.com/korzhcom-content/korzhcom-website) repository:
+
+- `dev` here → the website's `dev` (preview deploy);
+- `master` here → the website's `main`, which Netlify publishes as korzh.com.
+
+## URLs that must not change
+
+`scripts/expected-urls.txt` lists every path the old Docusaurus blog published (from its sitemap) plus the
+feeds (`/blog/rss.xml`, `/blog/atom.xml`) and `/blog/sitemap.xml`. `npm run check:urls` fails if any of them
+is missing from `dist/`. Add a line there when a URL is removed on purpose and a redirect replaces it.

@@ -1,0 +1,26 @@
+---
+// End-of-article box for posts about a product that has next steps defined.
+import { promoFor, promoUrl } from "../data/promos.mjs";
+
+interface Props {
+    product?: string;
+}
+const p = promoFor(Astro.props.product);
+const ns = p.nextSteps;
+---
+
+{ns && (
+    <section class="next-steps" aria-labelledby="ns-title" data-pagefind-ignore data-promo={p.id} data-slot="next-steps">
+        <span class="eyebrow">Next steps</span>
+        <h2 id="ns-title">{ns.title}</h2>
+        <p>{ns.body}</p>
+        <div class="ns-grid">
+            {ns.items.map((it) => (
+                <a class={it.primary ? "ns-item primary" : "ns-item"} href={it.primary ? promoUrl(it.url, p.id, "next-steps") : it.url}>
+                    <strong>{it.title}</strong>
+                    <span>{it.text}</span>
+                </a>
+            ))}
+        </div>
+    </section>
+)}

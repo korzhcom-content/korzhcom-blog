@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import BlogList from "../../../../components/BlogList.astro";
+import { PAGE_SIZE, allTags, getPosts, pageCount } from "../../../../lib/posts";
+import { tagLabel } from "../../../../data/tags";
+import { url } from "../../../../lib/url";
+
+export async function getStaticPaths() {
+    const posts = await getPosts();
+    const paths = [];
+    for (const [tag, { posts: tagged }] of allTags(posts)) {
+        for (let n = 2; n <= pageCount(tagged.length); n++) paths.push({ params: { tag, page: String(n) } });
+    }
+    return paths;
+}
+
+const posts = await getPosts();
+const map = allTags(posts);
+const slug = Astro.params.tag!;
+const current = Number(Astro.params.page);
+const { tag, posts: tagged } = map.get(slug)!;
+const label = tagLabel(tag);
+---
+
+<BaseLayout title={`${label} articles, page ${current}`} description={`Articles on ${label} from the Korzh.com blog.`} path={`/tags/${slug}/page/${current}`}>
+    <BlogList
+        posts={tagged.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)}
+        current={current}
+        total={pageCount(tagged.length)}
+        root={url(`/tags/${slug}`)}
+        tagsInUse={[...map.values()].map((t) => t.tag)}
+        activeTag={slug}
+        heading={label}
+        intro={`${tagged.length} articles on ${label}.`}
+        showFeatured={false}
+    />
+</BaseLayout>

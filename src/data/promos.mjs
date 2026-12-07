@@ -1,0 +1,61 @@
+// Product promos. Plain JS so the rehype plugin (inline promo in the article) and the
+// Astro components read the same data. Every link gets UTM tags from promoUrl().
+//
+// Slots: "rail" (desktop right column), "inline" (after the introduction, below 1080px),
+// "next-steps" (end of the article), "list" (wide card on the list pages).
+
+export const defaultProduct = "easyquery";
+
+export const promos = {
+    easyquery: {
+        id: "eq-try",
+        product: "EasyQuery",
+        mark: "EQ",
+        headline: "Let users build their own queries, inside your app",
+        body: "Visual query builder for ASP.NET Core on your own DbContext and permissions.",
+        inlineTitle: "EasyQuery: a visual query builder for .NET",
+        inlineBody: "Free trial key on first run. Live demos, no sign-up.",
+        image: "promo-easyquery.png",
+        cta: "Start a free trial",
+        url: "https://korzh.com/easyquery",
+        secondary: { label: "or see the live demo", url: "https://demo.korzh.com/advanced-search" },
+        nextSteps: {
+            title: "Try it on your own data",
+            body: "Pick the way that suits you.",
+            items: [
+                { title: "See it live", text: "Demos on a sample database, no sign-up.", url: "https://demo.korzh.com/advanced-search" },
+                { title: "Run a sample", text: "One sample repository per platform, on GitHub.", url: "https://github.com/easyquery" },
+                { title: "Start a free trial", text: "A trial key on the first run of your app.", url: "https://korzh.com/easyquery", primary: true },
+            ],
+        },
+    },
+    localizer: {
+        id: "loc-intro",
+        product: "Localizer",
+        mark: "L",
+        headline: "Make your Delphi app multilingual",
+        body: "Wizards and components for Delphi and C++Builder: translate forms, resource strings and VCL messages, and add languages without recompiling.",
+        inlineTitle: "Localizer: a localization toolkit for Delphi",
+        inlineBody: "Delphi and C++Builder, from version 6 to the latest.",
+        cta: "Learn about Localizer",
+        url: "https://korzh.com/localizer",
+        secondary: { label: "or read the docs", url: "https://korzh.com/localizer/docs" },
+        nextSteps: null,
+    },
+};
+
+// The wide card on the list pages, chosen at build time (not rotated by a timer).
+export const listPromo = "localizer";
+
+export function promoFor(product) {
+    return promos[product] || promos[defaultProduct];
+}
+
+export function promoUrl(url, promoId, slot) {
+    const u = new URL(url);
+    u.searchParams.set("utm_source", "blog");
+    u.searchParams.set("utm_medium", "promo");
+    u.searchParams.set("utm_campaign", promoId);
+    u.searchParams.set("utm_content", slot);
+    return u.toString();
+}

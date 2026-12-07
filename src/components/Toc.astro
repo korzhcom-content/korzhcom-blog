@@ -1,0 +1,37 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+    headings: MarkdownHeading[];
+    title?: boolean;
+}
+const { headings, title = true } = Astro.props;
+
+// h2 with their h3 children
+const items: { h: MarkdownHeading; children: MarkdownHeading[] }[] = [];
+for (const h of headings) {
+    if (h.depth === 2) items.push({ h, children: [] });
+    else if (h.depth === 3 && items.length) items[items.length - 1].children.push(h);
+}
+const clean = (t: string) => t.replace(/#$/, "").trim();
+---
+
+{items.length > 0 && (
+    <nav class="toc" aria-label="On this page">
+        {title && <h2>On this page</h2>}
+        <ol>
+            {items.map(({ h, children }) => (
+                <li>
+                    <a href={`#${h.slug}`}>{clean(h.text)}</a>
+                    {children.length > 0 && (
+                        <ol>
+                            {children.map((c) => (
+                                <li><a href={`#${c.slug}`}>{clean(c.text)}</a></li>
+                            ))}
+                        </ol>
+                    )}
+                </li>
+            ))}
+        </ol>
+    </nav>
+)}
