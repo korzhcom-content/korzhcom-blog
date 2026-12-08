@@ -1,0 +1,58 @@
+---
+import { url } from "../lib/url";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <img src={url("/img/korzh-logo.png")} alt="Korzh.com" width="173" height="34" loading="lazy" />
+                <p>Developer tools for .NET, the web and Delphi since 1998.</p>
+            </div>
+            <div>
+                <h3>EasyQuery</h3>
+                <ul>
+                    <li><a href="https://korzh.com/easyquery">Overview</a></li>
+                    <li><a href="https://korzh.com/easyquery/ad-hoc-reporting">Ad-hoc reporting</a></li>
+                    <li><a href="https://korzh.com/easyquery/advanced-search">Advanced search</a></li>
+                    <li><a href="https://korzh.com/easy-report-starter-kit">EasyReport Starter Kit</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Localizer</h3>
+                <ul>
+                    <li><a href="https://korzh.com/localizer">Overview</a></li>
+                    <li><a href="https://korzh.com/localizer/docs">Documentation</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Docs</h3>
+                <ul>
+                    <li><a href="https://korzh.com/easyquery/docs">EasyQuery.NET</a></li>
+                    <li><a href="https://korzh.com/easyquery/javascript/docs">EasyQuery.JS</a></li>
+                    <li><a href="https://korzh.com/easy-report-starter-kit/docs">EasyReport Starter Kit</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Blog</h3>
+                <ul>
+                    <li><a href={url("/tags")}>All topics</a></li>
+                    <li><a href={url("/archive")}>Archive</a></li>
+                    <li><a href={url("/rss.xml")}>RSS feed</a></li>
+                    <li><a href="https://korzh.com/support">Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 1998–{year} Korzh.com</span>
+            <nav aria-label="Legal">
+                <a href="https://korzh.com/resellers">Resellers FAQ</a>
+                <a href="https://korzh.com/account">Your account</a>
+                <a href="https://korzh.com/privacy">Privacy</a>
+                <a href="https://korzh.com/terms">Terms of use</a>
+                <a href="https://korzh.com/license">License</a>
+            </nav>
+        </div>
+    </div>
+</footer>

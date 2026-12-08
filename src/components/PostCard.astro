@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import { formatDate, isoDate, postUrl, readingMinutes, type Post } from "../lib/posts";
+import { tagLabel, tileClass } from "../data/tags";
+
+interface Props {
+    post: Post;
+    featured?: boolean;
+    eager?: boolean;
+}
+const { post, featured = false, eager = false } = Astro.props;
+const d = post.data;
+const tags = d.tags.slice(0, featured ? 3 : 2);
+const Heading = featured ? "h2" : "h3";
+---
+
+<a class={featured ? "featured" : "card"} href={postUrl(post)}>
+    <div class="cover">
+        {d.image ? (
+            <Image
+                src={d.image}
+                alt=""
+                widths={featured ? [640, 960, 1280] : [400, 640, 800]}
+                sizes={featured ? "(max-width: 860px) 100vw, 640px" : "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 380px"}
+                loading={eager ? "eager" : "lazy"}
+                fetchpriority={eager ? "high" : "auto"}
+            />
+        ) : (
+            <div class={`cover-gen ${tileClass(d.tags)}`}><span>{tagLabel(d.tags[0] || "Korzh.com")}</span></div>
+        )}
+    </div>
+    <div class="body">
+        {featured && <span class="badge">Latest</span>}
+        {tags.length > 0 && <div class="tags">{tags.map((t) => <span class="tag">{tagLabel(t)}</span>)}</div>}
+        <Heading>{d.title}</Heading>
+        <p>{d.description}</p>
+        <div class="meta"><time datetime={isoDate(d.date)}>{formatDate(d.date)}</time><span class="dot"></span><span>{readingMinutes(post)} min read</span></div>
+    </div>
+</a>

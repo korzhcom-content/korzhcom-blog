@@ -27,10 +27,13 @@ jobs:
           node-version: "22"
           cache: npm
 
-      - name: Build Docusaurus
+      - name: Build the blog (Astro + Pagefind)
         run: |
-          npm ci --legacy-peer-deps
+          npm ci
           npm run build
+
+      - name: Check that no published URL went missing
+        run: npm run check:urls
 
       - name: Check out the website
         if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'master')
@@ -44,7 +47,7 @@ jobs:
       - name: Copy the build into source/blog and push
         if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'master')
         run: |
-          rsync -a --delete --exclude .nojekyll build/ website/source/blog/
+          rsync -a --delete dist/ website/source/blog/
           cd website
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

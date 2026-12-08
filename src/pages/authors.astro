@@ -1,0 +1,30 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPosts } from "../lib/posts";
+import { url } from "../lib/url";
+
+const authors = await getCollection("authors");
+const posts = await getPosts();
+const count = (id: string) => posts.filter((p) => p.data.authors.includes(id)).length;
+const list = authors.filter((a) => count(a.id) > 0).sort((a, b) => count(b.id) - count(a.id));
+---
+
+<BaseLayout title="Authors" description="The people who write the Korzh.com blog." path="/authors">
+    <section class="page-head wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href={url("/")}>Blog</a></nav>
+        <h1>Authors</h1>
+    </section>
+    <div class="wrap author-list">
+        {list.map((a) => (
+            <section class="author-card">
+                <img src={a.data.image_url} alt="" width="64" height="64" loading="lazy" />
+                <div>
+                    <h3>{a.data.name}</h3>
+                    <p>{a.data.title} · {count(a.id)} {count(a.id) === 1 ? "article" : "articles"}</p>
+                    <div class="links"><a href={a.data.url}>GitHub</a></div>
+                </div>
+            </section>
+        ))}
+    </div>
+</BaseLayout>

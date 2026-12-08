@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import { getPosts } from "../lib/posts";
+import { url } from "../lib/url";
+
+const latest = (await getPosts()).slice(0, 3);
+---
+
+<BaseLayout title="Page not found" description="This page does not exist on the Korzh.com blog." path="/404" noindex>
+    <section class="page-head wrap">
+        <h1>Page not found</h1>
+        <p class="lead">The article may have moved. Try <button class="link-btn" type="button" data-search-open>searching the blog</button> or start from the <a href={url("/")}>latest articles</a>.</p>
+    </section>
+    <div class="wrap card-grid" style="margin-top:32px">{latest.map((p) => <PostCard post={p} />)}</div>
+</BaseLayout>
