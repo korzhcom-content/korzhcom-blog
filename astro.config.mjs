@@ -10,7 +10,22 @@ export default defineConfig({
     site: "https://korzh.com",
     base: "/blog",
     trailingSlash: "ignore",
-    build: { format: "directory" },
+    // The website is a Jekyll site, and Jekyll leaves out every file or folder whose name
+    // starts with "_". So the assets go to /blog/assets/ (not Astro's default /_astro/), and
+    // no bundled file name may start with "_" (the [slug].astro page's CSS would be "_slug_").
+    build: { format: "directory", assets: "assets" },
+    vite: {
+        build: {
+            rollupOptions: {
+                output: {
+                    assetFileNames: (info) =>
+                        `assets/${(info.names?.[0] ?? "asset").replace(/\.[^.]+$/, "").replace(/^[_.#~]+/, "") || "asset"}.[hash][extname]`,
+                    chunkFileNames: (info) => `assets/${info.name.replace(/^[_.#~]+/, "") || "chunk"}.[hash].js`,
+                    entryFileNames: (info) => `assets/${info.name.replace(/^[_.#~]+/, "") || "entry"}.[hash].js`,
+                },
+            },
+        },
+    },
     image: {
         // The animated GIF in the EasyData post counts every frame's pixels and goes over
         // sharp's default limit. Sharp keeps the animation (GIF → animated WebP).
