@@ -1,0 +1,69 @@
+---
+import PostCard from "./PostCard.astro";
+import Promo from "./Promo.astro";
+import Pager from "./Pager.astro";
+import { listPromo } from "../data/promos.mjs";
+import { featuredTags, tagLabel, tagSlug } from "../data/tags";
+import { url } from "../lib/url";
+import type { Post } from "../lib/posts";
+
+interface Props {
+    posts: Post[]; // the posts on this page
+    current: number;
+    total: number;
+    root: string; // pager root
+    tagsInUse: string[]; // raw tags that have posts
+    activeTag?: string; // tag slug of a tag page
+    heading: string;
+    intro: string;
+    showFeatured: boolean;
+}
+const { posts, current, total, root, tagsInUse, activeTag, heading, intro, showFeatured } = Astro.props;
+
+const inUse = new Set(tagsInUse.map(tagSlug));
+const chips = featuredTags.filter((t) => inUse.has(tagSlug(t)));
+if (activeTag && !chips.some((t) => tagSlug(t) === activeTag)) {
+    const t = tagsInUse.find((x) => tagSlug(x) === activeTag);
+    if (t) chips.push(t);
+}
+
+const featured = showFeatured ? posts[0] : undefined;
+const rest = showFeatured ? posts.slice(1) : posts;
+const firstRow = rest.slice(0, 3);
+const others = rest.slice(3);
+---
+
+<section class="blog-hero">
+    <div class="wrap">
+        <h1>{heading}</h1>
+        <p>{intro}</p>
+        <div class="hero-search" role="button" tabindex="0" data-search-open>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <span>Search articles</span><kbd>Ctrl K</kbd>
+        </div>
+    </div>
+</section>
+
+<div class="wrap">
+    <nav class="tag-bar" aria-label="Topics">
+        <a class="chip" href={url("/")} aria-current={!activeTag ? "true" : undefined}>All</a>
+        {chips.map((t) => (
+            <a class="chip" href={url(`/tags/${tagSlug(t)}`)} aria-current={activeTag === tagSlug(t) ? "true" : undefined}>{tagLabel(t)}</a>
+        ))}
+        <a class="chip" href={url("/tags")}>All topics</a>
+    </nav>
+
+    {featured && <div class="featured-wrap"><PostCard post={featured} featured eager /></div>}
+
+    <div class="section-head">
+        <h2>{featured ? "Latest articles" : current > 1 ? `Page ${current}` : "Articles"}</h2>
+        <a href={url("/rss.xml")}>RSS feed</a>
+    </div>
+    <div class="card-grid">
+        {firstRow.map((p) => <PostCard post={p} />)}
+        {current === 1 && rest.length > 3 && <Promo product={listPromo} variant="wide" />}
+        {others.map((p) => <PostCard post={p} />)}
+    </div>
+
+    <Pager current={current} total={total} root={root} />
+</div>

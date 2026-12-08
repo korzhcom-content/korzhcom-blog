@@ -1,0 +1,19 @@
+---
+// Page links. Page 1 is `${root}`, page n is `${root}/page/n` (the Docusaurus URLs).
+interface Props {
+    current: number;
+    total: number;
+    root: string; // e.g. "/blog" or "/blog/tags/asp-net-core"
+}
+const { current, total, root } = Astro.props;
+const href = (n: number) => (n === 1 ? root || "/" : `${root}/page/${n}`);
+const pages = Array.from({ length: total }, (_, i) => i + 1);
+---
+
+{total > 1 && (
+    <nav class="pager" aria-label="Pages">
+        {current > 1 && <a href={href(current - 1)} rel="prev">← Newer</a>}
+        {pages.map((n) => (n === current ? <span aria-current="page">{n}</span> : <a href={href(n)}>{n}</a>))}
+        {current < total && <a href={href(current + 1)} rel="next">Older →</a>}
+    </nav>
+)}

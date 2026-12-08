@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogList from "../../components/BlogList.astro";
+import { PAGE_SIZE, allTags, getPosts, pageCount } from "../../lib/posts";
+import { base } from "../../lib/url";
+
+export async function getStaticPaths() {
+    const posts = await getPosts();
+    const total = pageCount(posts.length);
+    return Array.from({ length: total - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+
+const posts = await getPosts();
+const current = Number(Astro.params.page);
+const total = pageCount(posts.length);
+const tags = [...allTags(posts).values()].map((t) => t.tag);
+const intro = "Practical articles on .NET, ASP.NET Core and data in web apps — and on the tools we build for them.";
+---
+
+<BaseLayout title={`Articles, page ${current}`} description={intro} path={`/page/${current}`}>
+    <BlogList
+        posts={posts.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)}
+        current={current}
+        total={total}
+        root={base}
+        tagsInUse={tags}
+        heading="Korzh.com Blog"
+        intro={intro}
+        showFeatured={false}
+    />
+</BaseLayout>

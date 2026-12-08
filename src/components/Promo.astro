@@ -1,0 +1,36 @@
+---
+// The product card for the right rail (desktop) and the wide card on list pages.
+import { promoFor, promoUrl } from "../data/promos.mjs";
+import { url } from "../lib/url";
+
+interface Props {
+    product?: string;
+    variant: "rail" | "wide";
+}
+const { product, variant } = Astro.props;
+const p = promoFor(product);
+const slot = variant === "rail" ? "rail" : "list";
+---
+
+{variant === "rail" ? (
+    <aside class="promo" aria-label="Product" data-pagefind-ignore data-promo={p.id} data-slot={slot}>
+        <span class="eyebrow">Our product</span>
+        <div class="product"><span class="mark">{p.mark}</span>{p.product}</div>
+        <h3>{p.headline}</h3>
+        <p>{p.body}</p>
+        {p.image && <div class="shot"><img src={url(`/img/${p.image}`)} alt="" loading="lazy" width="560" height="350" /></div>}
+        <a class="btn btn-primary" href={promoUrl(p.url, p.id, slot)}>{p.cta}</a>
+        {p.secondary && <a class="more" href={p.secondary.url}>{p.secondary.label}</a>}
+    </aside>
+) : (
+    <aside class="promo-wide" aria-label="Product" data-pagefind-ignore data-promo={p.id} data-slot={slot}>
+        <div>
+            <span class="eyebrow">Our product</span>
+            <h3>{p.product}: {p.headline.charAt(0).toLowerCase() + p.headline.slice(1)}</h3>
+            <p>{p.body}</p>
+        </div>
+        <div class="actions">
+            <a class="btn btn-light" href={promoUrl(p.url, p.id, slot)}>{p.cta}</a>
+        </div>
+    </aside>
+)}

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BlogList from "../components/BlogList.astro";
+import { PAGE_SIZE, allTags, getPosts, pageCount } from "../lib/posts";
+import { base } from "../lib/url";
+
+const posts = await getPosts();
+const tags = [...allTags(posts).values()].map((t) => t.tag);
+const intro = "Practical articles on .NET, ASP.NET Core and data in web apps — and on the tools we build for them.";
+---
+
+<BaseLayout title="Korzh.com Blog" description={intro} path="/">
+    <BlogList
+        posts={posts.slice(0, PAGE_SIZE)}
+        current={1}
+        total={pageCount(posts.length)}
+        root={base}
+        tagsInUse={tags}
+        heading="Korzh.com Blog"
+        intro={intro}
+        showFeatured
+    />
+</BaseLayout>
