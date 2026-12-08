@@ -143,7 +143,7 @@ WHERE
   "Orders"."SalesRepId" = 'rep-42' )
 ```
 
-The value comes from the claims of the signed-in user, so whatever your app already puts there, a tenant ID or a region, can drive the filter. (If those values are not in the claims yet, [adding extra user claims in ASP.NET Core](https://korzh.com/blog/add-extra-user-claims-aspnet-core-webapp) shows how.)
+The value comes from the claims of the signed-in user, so whatever your app already puts there, a tenant ID or a region, can drive the filter. (If those values are not in the claims yet, [adding extra user claims in ASP.NET Core](https://korzh.com/blog/add-extra-user-claims-aspnet-core-webapp/) shows how.)
 
 That is the whole integration: two packages, a few lines in `Program.cs`, one page, and the three rules.
 

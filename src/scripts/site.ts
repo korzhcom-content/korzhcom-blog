@@ -107,7 +107,7 @@ async function runSearch(q: string) {
     const items = await Promise.all(res.results.slice(0, 8).map((r) => r.data()));
     if (q !== lastQuery) return;
     list.innerHTML = items
-        .map((d) => `<li><a href="${escapeHtml(d.url.replace(/\/$/, ""))}"><strong>${escapeHtml(d.meta.title || d.url)}</strong><p>${d.excerpt}</p></a></li>`)
+        .map((d) => `<li><a href="${escapeHtml(d.url)}"><strong>${escapeHtml(d.meta.title || d.url)}</strong><p>${d.excerpt}</p></a></li>`)
         .join("");
     select(0);
 }
@@ -144,6 +144,10 @@ input?.addEventListener("keydown", (e) => {
     } else if (e.key === "ArrowUp") {
         e.preventDefault();
         select(selected - 1);
+    } else if (e.key === "Escape") {
+        // A search input clears itself on the first Esc; close the dialog at once instead.
+        e.preventDefault();
+        dlg?.close();
     } else if (e.key === "Enter") {
         const a = list?.querySelectorAll<HTMLAnchorElement>("a")[selected];
         if (a) {

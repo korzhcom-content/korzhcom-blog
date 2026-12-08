@@ -1,12 +1,14 @@
 ---
-// Page links. Page 1 is `${root}`, page n is `${root}/page/n` (the Docusaurus URLs).
+// Page links. Page 1 is `${root}/`, page n is `${root}/page/n/` (the Docusaurus URLs,
+// with the trailing slash Netlify serves them at).
 interface Props {
     current: number;
     total: number;
-    root: string; // e.g. "/blog" or "/blog/tags/asp-net-core"
+    root: string; // e.g. "/blog" or "/blog/tags/asp-net-core/"
 }
 const { current, total, root } = Astro.props;
-const href = (n: number) => (n === 1 ? root || "/" : `${root}/page/${n}`);
+const r = root.replace(/\/$/, "");
+const href = (n: number) => (n === 1 ? `${r}/` : `${r}/page/${n}/`);
 const pages = Array.from({ length: total }, (_, i) => i + 1);
 ---
 
