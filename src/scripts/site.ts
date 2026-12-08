@@ -70,6 +70,19 @@ const list = dlg?.querySelector<HTMLUListElement>(".sd-results");
 let selected = -1;
 let lastQuery = "";
 
+// A search is reported once per query, when the visitor pauses typing (1.5 s), opens a result
+// or closes the dialog; queries with no results are reported too: they show what to write next.
+let lastCount = 0;
+let reported = "";
+let settleTimer = 0;
+function reportSearch() {
+    clearTimeout(settleTimer);
+    const q = lastQuery.trim();
+    if (q.length < 2 || q === reported) return;
+    reported = q;
+    track("search", { search_term: q, search_results: lastCount });
+}
+
 function escapeHtml(s: string) {
     return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 }
@@ -88,6 +101,7 @@ function select(i: number) {
 async function runSearch(q: string) {
     lastQuery = q;
     if (!list) return;
+    clearTimeout(settleTimer);
     if (!q.trim()) {
         renderMessage("Type to search the blog.");
         return;
@@ -99,6 +113,8 @@ async function runSearch(q: string) {
     }
     const res = await pf.debouncedSearch(q, {}, 200);
     if (res === null || q !== lastQuery) return; // superseded by a newer query
+    lastCount = res.results.length;
+    settleTimer = window.setTimeout(reportSearch, 1500);
     if (!res.results.length) {
         list.innerHTML = `<li class="sd-msg">Nothing found for “${escapeHtml(q)}”. Try the <a href="https://korzh.com/easyquery/docs">EasyQuery documentation</a>.</li>`;
         selected = -1;
@@ -136,6 +152,7 @@ document.addEventListener("keydown", (e) => {
 dlg?.addEventListener("click", (e) => {
     if (e.target === dlg) dlg.close();
 });
+dlg?.addEventListener("close", reportSearch);
 input?.addEventListener("input", () => void runSearch(input.value));
 input?.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") {
@@ -159,9 +176,14 @@ input?.addEventListener("keydown", (e) => {
 list?.addEventListener("click", (e) => {
     const a = (e.target as HTMLElement).closest("a");
     if (a && lastQuery) {
-        track("search", { search_term: lastQuery });
-        track("search_result_click", { search_term: lastQuery, link_url: a.getAttribute("href") });
+        reportSearch();
+        track("search_result_click", { search_term: lastQuery.trim(), link_url: a.getAttribute("href") });
     }
+});
+
+// ---- Calls to action outside the promos (the header's "Try EasyQuery")
+document.querySelectorAll<HTMLAnchorElement>("a[data-cta]").forEach((a) => {
+    a.addEventListener("click", () => track("cta_click", { cta_id: a.dataset.cta, link_url: a.href }));
 });
 
 // ---- Promo tracking

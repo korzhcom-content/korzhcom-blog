@@ -3,8 +3,12 @@
 // The page also pushes these dataLayer events (set up triggers for them in GTM):
 //   promo_view  {promo_id, promo_slot}   a promo was 50% visible for 1s
 //   promo_click {promo_id, promo_slot}
-//   search      {search_term}            a search that was followed by a result click
+//   search      {search_term, search_results}  once per query: after a 1.5 s pause in
+//                                              typing, a result click or closing the dialog
 //   search_result_click {search_term, link_url}
+//   cta_click   {cta_id, link_url}       "Try EasyQuery" in the header (header | mobile-menu)
+// Outbound links (demo.korzh.com, GitHub) are GA4's own enhanced-measurement "click" event.
+// GTM setup: docs/analytics-gtm.md.
 interface Props {
     part: "head" | "body";
 }
