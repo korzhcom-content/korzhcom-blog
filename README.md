@@ -52,7 +52,7 @@ Text. Don't repeat the cover image in the body.
 **Moving to its own Netlify site (Phase 3 of the blog modernization).** `netlify.toml` builds the blog
 as its own Netlify site, `korzh-blog.netlify.app`: `npm run build`, `check:urls`, then
 `scripts/netlify-site.mjs` lays `dist/` out under `site/blog/`, so that site serves the same `/blog/…`
-paths as korzh.com. `master` is production; `dev` and pull requests get branch and preview deploys.
+paths as korzh.com. `main` is production; `dev` and pull requests get branch and preview deploys.
 Once the website's `_redirects` proxies `/blog/*` there, the copy into `source/blog/` above is removed.
 
 ## URLs that must not change

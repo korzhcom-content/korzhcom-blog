@@ -1,6 +1,6 @@
 # The blog's own Netlify site (korzh-blog.netlify.app). korzh.com/blog/* is proxied to it by a
 # 200! rule in korzhcom-website/source/_redirects, so every path here starts with /blog, as on
-# korzh.com. Production is `master`; `dev` and pull requests get branch and preview deploys.
+# korzh.com. Production is `main`; `dev` and pull requests get branch and preview deploys.
 
 [build]
   command = "npm run build && npm run check:urls && node scripts/netlify-site.mjs"
