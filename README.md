@@ -47,7 +47,7 @@ Text. Don't repeat the cover image in the body.
 `source/blog/` of the [korzhcom-website](https://github.com/korzhcom-content/korzhcom-website) repository:
 
 - `dev` here → the website's `dev` (preview deploy);
-- `master` here → the website's `main`, which Netlify publishes as korzh.com.
+- `main` here → the website's `main`, which Netlify publishes as korzh.com.
 
 **Moving to its own Netlify site (Phase 3 of the blog modernization).** `netlify.toml` builds the blog
 as its own Netlify site, `korzh-blog.netlify.app`: `npm run build`, `check:urls`, then
