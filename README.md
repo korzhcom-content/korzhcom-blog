@@ -43,17 +43,16 @@ Text. Don't repeat the cover image in the body.
 
 ## Deployment
 
-`.github/workflows/build-and-deploy.yml` builds the blog, runs `check:urls` and copies `dist/` into
-`source/blog/` of the [korzhcom-website](https://github.com/korzhcom-content/korzhcom-website) repository:
+The blog is its own Netlify site, `korzh-blog.netlify.app`, and korzh.com proxies `/blog/*` to it
+(a `200!` rule in [korzhcom-website](https://github.com/korzhcom-content/korzhcom-website)'s
+`source/_redirects`). `netlify.toml` builds it: `npm run build`, `check:urls`, then
+`scripts/netlify-site.mjs` lays `dist/` out under `site/blog/`, so the site serves the same `/blog/…`
+paths as korzh.com.
 
-- `dev` here → the website's `dev` (preview deploy);
-- `main` here → the website's `main`, which Netlify publishes as korzh.com.
-
-**Moving to its own Netlify site (Phase 3 of the blog modernization).** `netlify.toml` builds the blog
-as its own Netlify site, `korzh-blog.netlify.app`: `npm run build`, `check:urls`, then
-`scripts/netlify-site.mjs` lays `dist/` out under `site/blog/`, so that site serves the same `/blog/…`
-paths as korzh.com. `main` is production; `dev` and pull requests get branch and preview deploys.
-Once the website's `_redirects` proxies `/blog/*` there, the copy into `source/blog/` above is removed.
+- `main` is production: merging into it publishes korzh.com/blog.
+- Every pull request gets a deploy preview at `deploy-preview-<n>--korzh-blog.netlify.app/blog/`.
+- `.github/workflows/build-and-deploy.yml` builds the blog and runs `check:urls` on pull requests and
+  pushes; it no longer deploys anything.
 
 ## URLs that must not change
 

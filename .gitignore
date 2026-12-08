@@ -1,7 +1,7 @@
 # Dependencies
 /node_modules
 
-# Build output (dist/ is what the workflow copies into the website; site/ is the Netlify layout)
+# Build output (dist/; site/ is the layout Netlify publishes)
 /dist
 /site
 /.astro
