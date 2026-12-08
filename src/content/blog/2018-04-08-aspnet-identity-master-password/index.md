@@ -14,7 +14,7 @@ Sometimes, when you build a multi-tenant web-application you may need to set up 
 
 ## Solution
 
-As with the [previous task](/blog/aspnet-identity-migrate-membership-passwords), the solution is quite simple - thanks to the power and flexibility of ASP.NET Core application architecture.
+As with the [previous task](/blog/aspnet-identity-migrate-membership-passwords/), the solution is quite simple - thanks to the power and flexibility of ASP.NET Core application architecture.
 
 We just need to create a new implementation of `IPassowrdHasher` interface and register it in dependency injection container:
 

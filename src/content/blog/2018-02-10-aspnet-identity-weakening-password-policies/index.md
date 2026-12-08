@@ -8,10 +8,10 @@ image: ./password-weak.jpg
 ---
 
 This is the second article in a series of articles about ASP.NET Core Identity.
-You can find the first one [here](/blog/add-extra-user-claims-aspnet-core-webapp).
+You can find the first one [here](/blog/add-extra-user-claims-aspnet-core-webapp/).
 
 ## Problem
-Let's suppose you created a new ASP.NET Core with the default Authentication (like in [previous article](/blog/aspnet-identity-store-user-data-in-claims)).
+Let's suppose you created a new ASP.NET Core with the default Authentication (like in [previous article](/blog/aspnet-identity-store-user-data-in-claims/)).
 Then you run it and try to register a new user. On the registration form, we need to enter a password.
 Since we need to register a user for testing purposes first of all - we don't want to make the password too complicated. We'd prefer to keep it simple and easy-to-remember (in the end - it's not a production-mode system!)
 

@@ -9,7 +9,7 @@ image: ./1_VrvS6Ky3clwfsf4llZMKnw.png
 
 ## Introduction
 
-This is a second edition of the [previous post on the same topic](/blog/aspnet-identity-store-user-data-in-claims). The reason why I wrote this one is because of some drastic changes made in ASP.NET Core Authentication system from version 2.0 to version 2.2 - so most of the code presented in the first article doesn't work with the new version.
+This is a second edition of the [previous post on the same topic](/blog/aspnet-identity-store-user-data-in-claims/). The reason why I wrote this one is because of some drastic changes made in ASP.NET Core Authentication system from version 2.0 to version 2.2 - so most of the code presented in the first article doesn't work with the new version.
 
 So, the code in the following articles was built for and tested with ASP.NET Core 2.2. The main concept, however, is still the same and were not changed since ASP.NET Identity 2.0 (I guess).
 
@@ -175,7 +175,7 @@ Now, all the preparations are finished we can return back to our main task.
 
 ## Step 1: Adding the contact name to the claims
 A funny thing: the main task is much easier than all the preparations we made before. :)
-Moreover, it became even easier because of some changes in version 2.2 of ASP.NET Core (in comparison with version 2.0 as [we described before](/blog/add-extra-user-claims-aspnet-core-webapp) )
+Moreover, it became even easier because of some changes in version 2.2 of ASP.NET Core (in comparison with version 2.0 as [we described before](/blog/add-extra-user-claims-aspnet-core-webapp/) )
 
 There are only two simple steps:
 
