@@ -8,7 +8,7 @@ image: ./user-data-migrate.png
 ---
 
 This is a third part of the series of articles about some not-so-well-known features and tricks in ASP.NET Identity.
-Here are you can find the [first](/blog/add-extra-user-claims-aspnet-core-webapp) and the [second](/blog/aspnet-identity-weakening-password-policies) parts.
+Here are you can find the [first](/blog/add-extra-user-claims-aspnet-core-webapp/) and the [second](/blog/aspnet-identity-weakening-password-policies/) parts.
 
 ## Problem
 

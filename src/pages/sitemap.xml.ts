@@ -1,12 +1,13 @@
-// /blog/sitemap.xml with the same set of URLs the Docusaurus blog listed (no trailing
-// slashes): the posts, the list and tag pages with their extra pages, archive, authors.
+// /blog/sitemap.xml with the same set of pages the Docusaurus blog listed: the posts, the
+// list and tag pages with their extra pages, archive, authors. Each with its trailing slash,
+// the address Netlify serves the page at (without it, Netlify answers with a redirect).
 import { allTags, getPosts, pageCount } from "../lib/posts";
 import { absolute, url } from "../lib/url";
 
 export async function GET() {
     const posts = await getPosts();
     const locs: { loc: string; lastmod?: Date }[] = [];
-    locs.push({ loc: absolute(url("/")) + "/", lastmod: posts[0]?.data.date });
+    locs.push({ loc: absolute(url("/")), lastmod: posts[0]?.data.date });
     for (let n = 2; n <= pageCount(posts.length); n++) locs.push({ loc: absolute(url(`/page/${n}`)) });
     for (const p of posts) locs.push({ loc: absolute(url(`/${p.id}`)), lastmod: p.data.updated || p.data.date });
     locs.push({ loc: absolute(url("/tags")) });

@@ -9,12 +9,22 @@ import fs from "node:fs";
 import path from "node:path";
 
 const dist = path.resolve("dist");
+// Netlify matches page paths without regard to case (/blog/welcome/ serves the Welcome
+// folder), so the check does too, also on a case-sensitive file system such as CI's.
+const resolve = (rel) => {
+    let dir = dist;
+    for (const seg of rel.split("/").filter(Boolean)) {
+        if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return null;
+        const hit = fs.readdirSync(dir).find((n) => n === seg) ?? fs.readdirSync(dir).find((n) => n.toLowerCase() === seg.toLowerCase());
+        if (!hit) return null;
+        dir = path.join(dir, hit);
+    }
+    return dir;
+};
 const exists = (p) => {
-    const clean = decodeURI(p).replace(/^\/+|\/+$/g, "");
-    if (clean === "") return fs.existsSync(path.join(dist, "index.html"));
-    return fs.existsSync(path.join(dist, clean)) && fs.statSync(path.join(dist, clean)).isFile()
-        ? true
-        : fs.existsSync(path.join(dist, clean, "index.html"));
+    const found = resolve(decodeURI(p));
+    if (!found) return false;
+    return fs.statSync(found).isFile() || fs.existsSync(path.join(found, "index.html"));
 };
 
 const expected = fs.readFileSync("scripts/expected-urls.txt", "utf8").split(/\r?\n/).filter(Boolean);

@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { tagSlug } from "../data/tags";
+import { url } from "./url";
 
 export type Post = CollectionEntry<"blog">;
 
@@ -11,7 +12,7 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export function postUrl(post: Post): string {
-    return `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${post.id}`;
+    return url(`/${post.id}`);
 }
 
 export function readingMinutes(post: Post): number {
