@@ -1,0 +1,23 @@
+# The blog's own Netlify site (korzh-blog.netlify.app). korzh.com/blog/* is proxied to it by a
+# 200! rule in korzhcom-website/source/_redirects, so every path here starts with /blog, as on
+# korzh.com. Production is `master`; `dev` and pull requests get branch and preview deploys.
+
+[build]
+  command = "npm run build && npm run check:urls && node scripts/netlify-site.mjs"
+  publish = "site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Someone opening the .netlify.app address itself lands on the blog.
+[[redirects]]
+  from = "/"
+  to = "/blog/"
+  status = 301
+
+# Astro puts a content hash in every asset name, so a changed file gets a new URL and the
+# old one can be kept for good. Pages get Netlify's default (revalidate every time).
+[[headers]]
+  for = "/blog/assets/*"
+  [headers.values]
+    cache-control = "public, max-age=31536000, immutable"
