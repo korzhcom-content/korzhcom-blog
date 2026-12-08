@@ -2,7 +2,9 @@
 // scripts/expected-urls.txt holds paths under /blog: the Docusaurus sitemap as it was on
 // 2026-12-07 plus the feeds. Add a line when a URL must stay; never remove one without
 // adding a redirect for it to korzhcom-website/source/_redirects.
-// Also checks that every URL in the new dist/sitemap.xml exists. Run after `npm run build`.
+// Also checks that every URL in the new dist/sitemap.xml exists, and that no file or folder
+// name in dist/ starts with _ . # or ~: the website is built by Jekyll, which leaves those out
+// (that is how /blog/_astro/ went missing on 2026-12-08). Run after `npm run build`.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -20,6 +22,17 @@ const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 const listed = [...sitemap.matchAll(/<loc>https:\/\/korzh\.com\/blog([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
 
 let missing = 0;
+const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (/^[_.#~]/.test(e.name)) {
+            console.error(`Jekyll would drop: /blog/${path.relative(dist, full).replaceAll("\\", "/")}`);
+            missing++;
+        }
+        if (e.isDirectory()) walk(full);
+    }
+};
+walk(dist);
 for (const p of expected) if (!exists(p)) { console.error(`missing (old URL): /blog${p}`); missing++; }
 for (const p of listed) if (!exists(p)) { console.error(`missing (in sitemap.xml): /blog${p}`); missing++; }
 const extra = listed.filter((p) => !expected.includes(p) && !expected.includes(p.replace(/\/$/, "")));
