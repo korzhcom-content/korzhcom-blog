@@ -4,14 +4,14 @@ import expressiveCode from "astro-expressive-code";
 import { rehypeHeadingAnchors } from "./src/plugins/rehype-heading-anchors.mjs";
 import { rehypeInlinePromo } from "./src/plugins/rehype-inline-promo.mjs";
 
-// The blog is served at korzh.com/blog. The build output (dist/) is copied into the
-// website's source/blog by .github/workflows/build-and-deploy.yml.
+// The blog is served at korzh.com/blog: korzh.com proxies /blog/* to the blog's own Netlify
+// site, which serves dist/ under /blog (netlify.toml, scripts/netlify-site.mjs).
 export default defineConfig({
     site: "https://korzh.com",
     base: "/blog",
     trailingSlash: "ignore",
-    // The website is a Jekyll site, and Jekyll leaves out every file or folder whose name
-    // starts with "_". So the assets go to /blog/assets/ (not Astro's default /_astro/), and
+    // Until 2026-12-08 the build was copied into the website, a Jekyll site, and Jekyll leaves
+    // out every file or folder whose name starts with "_"; the asset names below are kept. So the assets go to /blog/assets/ (not Astro's default /_astro/), and
     // no bundled file name may start with "_" (the [slug].astro page's CSS would be "_slug_").
     build: { format: "directory", assets: "assets" },
     vite: {
