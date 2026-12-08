@@ -1,8 +1,9 @@
 name: build-and-deploy
 
-# Pull requests only build the site. A push to `dev` deploys the build into the
-# website's `dev` branch, a push to `main` into its `main` branch (live), both
-# under source/blog.
+# Builds the blog and checks its URLs on every pull request and push. Netlify deploys
+# it (netlify.toml): `main` is production at korzh.com/blog, pull requests get deploy
+# previews. Until 2026-12-08 this workflow also copied the build into the website's
+# source/blog; korzh.com now proxies /blog/* to the blog's own Netlify site.
 on:
   push:
     branches: [dev, main]
@@ -11,8 +12,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-${{ github.ref }}
-  cancel-in-progress: false
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -34,27 +35,3 @@ jobs:
 
       - name: Check that no published URL went missing
         run: npm run check:urls
-
-      - name: Check out the website
-        if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main')
-        uses: actions/checkout@v7
-        with:
-          repository: korzhcom-content/korzhcom-website
-          ref: ${{ github.ref_name == 'main' && 'main' || 'dev' }}
-          ssh-key: ${{ secrets.WEBSITE_DEPLOY_KEY }}
-          path: website
-
-      - name: Copy the build into source/blog and push
-        if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main')
-        run: |
-          rsync -a --delete dist/ website/source/blog/
-          cd website
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A source/blog
-          if git diff --cached --quiet; then
-            echo "The website already has this build."
-            exit 0
-          fi
-          git commit -q -m "deploy: ${{ github.repository }}@${{ github.sha }}"
-          git push
