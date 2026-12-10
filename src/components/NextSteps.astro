@@ -11,7 +11,7 @@ const ns = p.nextSteps;
 
 {ns && (
     <section class="next-steps" aria-labelledby="ns-title" data-pagefind-ignore data-promo={p.id} data-slot="next-steps">
-        <span class="eyebrow">Next steps</span>
+        <span class="eyebrow"><span class="ns-mark" aria-hidden="true">{p.mark}</span>Next steps with {p.product}</span>
         <h2 id="ns-title">{ns.title}</h2>
         <p>{ns.body}</p>
         <div class="ns-grid">

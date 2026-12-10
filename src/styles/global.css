@@ -478,7 +478,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .next-steps h2 { margin: 4px 0 6px; font-size: 24px; }
 .next-steps > p { margin: 0; color: #e5e7f5; }
-.next-steps .eyebrow { color: #d9dcf2; }
+.next-steps .eyebrow { color: #d9dcf2; display: inline-flex; align-items: center; gap: 8px; }
+.ns-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #fff; color: var(--indigo-1); font-size: 11px; font-weight: 800; letter-spacing: 0; }
 .ns-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
 .ns-item {
     display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: var(--radius-sm);
