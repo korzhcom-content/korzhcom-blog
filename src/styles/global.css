@@ -468,6 +468,7 @@ a:hover { text-decoration-thickness: 2px; }
     background: var(--brand-soft); border-left: 4px solid var(--brand); font-size: 16px; line-height: 1.6;
 }
 .callout strong { display: block; margin-bottom: 2px; }
+.post-notice { margin: 0 0 24px; }
 
 /* End of article: Next steps, author, related, prev/next */
 .next-steps {

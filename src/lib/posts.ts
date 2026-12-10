@@ -24,6 +24,20 @@ export function formatDate(d: Date): string {
     return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
+// Posts not written or updated in the last AGE_YEARS years get a note that details may have
+// changed. Counted at build time; a post's own `note` replaces it, `updated` resets the clock.
+export const AGE_YEARS = 3;
+export function ageNotice(post: Post, now = new Date()): string | undefined {
+    const d = post.data;
+    if (d.note) return d.note;
+    const last = d.updated || d.date;
+    const limit = new Date(now);
+    limit.setUTCFullYear(limit.getUTCFullYear() - AGE_YEARS);
+    if (last >= limit) return undefined;
+    const when = last.toLocaleDateString("en-US", { year: "numeric", month: "long", timeZone: "UTC" });
+    return `This article is from ${when}. Versions, APIs and screenshots may have changed since.`;
+}
+
 export function isoDate(d: Date): string {
     return d.toISOString().slice(0, 10);
 }

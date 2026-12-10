@@ -1,5 +1,4 @@
 /
-/Welcome
 /add-extra-user-claims-aspnet-core-webapp
 /adding-visual-query-builder-to-existing-aspnet-core-app
 /archive

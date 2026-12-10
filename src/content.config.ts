@@ -12,6 +12,9 @@ const blog = defineCollection({
             description: z.string().min(20),
             date: z.coerce.date(),
             updated: z.coerce.date().optional(),
+            // A note shown above the article, in place of the automatic one for old posts
+            // (see ageNotice in src/lib/posts.ts), e.g. a link to the post that replaces this one.
+            note: z.string().optional(),
             slug: z.string().optional(),
             authors: z.array(z.string()).default(["korzh"]),
             tags: z.array(z.string()).default([]),

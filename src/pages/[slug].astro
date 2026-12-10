@@ -6,7 +6,7 @@ import Toc from "../components/Toc.astro";
 import Promo from "../components/Promo.astro";
 import NextSteps from "../components/NextSteps.astro";
 import PostCard from "../components/PostCard.astro";
-import { formatDate, getPosts, isoDate, postUrl, readingMinutes, related, type Post } from "../lib/posts";
+import { ageNotice, formatDate, getPosts, isoDate, postUrl, readingMinutes, related, type Post } from "../lib/posts";
 import { tagLabel, tagSlug } from "../data/tags";
 import { absolute, url } from "../lib/url";
 
@@ -31,6 +31,7 @@ const lead = authors[0];
 const all = await getPosts();
 const more = related(post, all);
 const minutes = readingMinutes(post);
+const notice = ageNotice(post);
 const crumbTag = d.tags.find((t) => t === "EASYQUERY") || d.tags[0];
 
 const og = d.image ? await getImage({ src: d.image, width: 1200, format: "jpg" }) : undefined;
@@ -91,6 +92,8 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
     <div class="post-layout">
         <article>
+            {notice && <p class="callout post-notice" role="note" set:html={notice} />}
+
             {d.image && (
                 <figure class="post-cover">
                     <Image src={d.image} alt={d.imageAlt} widths={[720, 1080, 1440]} sizes="(max-width: 800px) 100vw, 720px" loading="eager" fetchpriority="high" />
