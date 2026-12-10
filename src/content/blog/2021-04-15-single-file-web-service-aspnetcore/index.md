@@ -75,19 +75,19 @@ After that, we start straight with an instruction. We call `CreateDefaultBuilder
 If you've had experience with C# before, you may be a little bit confused by this approach. No namespaces, no class definitions.
 You may even say that this piece of code has the wrong syntax and will not be compiled.
 
-But it will. It's possible to do now with C# 9 and it's called [top-level statements](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-9.0/top-level-statements).
+But it will. It's possible to do now with C# 9 and it's called [top-level statements](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements).
 
 
 ### Creating a host
 
 As we already mentioned above the only instruction we actually have in our little program is `Host.CreateDefaultBuilder()` call.
-It creates a [generic host builder](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host) with default settings for logging, configuration, and Dependency Injection container.
+It creates a [generic host builder](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host) with default settings for logging, configuration, and Dependency Injection container.
 
 ### Setting up the web application
 
 After that, the `ConfigureWebHostDefaults` method loads the configuration, set Kestrel as the webserver, enables IIS integrations, and adds some default middlewares.
 
-Finally, we call `Configure` method to set up the [middleware pipeline](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/middleware/), or, to define the only middleware that will actually process all requests to our web service (with that `app.Run(...)` call).
+Finally, we call `Configure` method to set up the [middleware pipeline](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/), or, to define the only middleware that will actually process all requests to our web service (with that `app.Run(...)` call).
 
 The next piece of code is self-explanatory. If it's a POST request to `/api/echo` we read the content of the request's body and just write it back to the response stream. Otherwise, we return the 404 code with some error message.
 

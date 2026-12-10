@@ -19,7 +19,7 @@ The solution is quite simple:
 3. After that, you can access any of these resources in any place of your testing module.
 
 Here is an example of a resource file included in your testing project:
-![an embedded resource file](https://korzh.com/static/blogs/net-tricks/vs-project-embres.png)
+![an embedded resource file](./vs-project-embres.png)
 
 
 Here is a static class with extension functions which may help you on step #3:

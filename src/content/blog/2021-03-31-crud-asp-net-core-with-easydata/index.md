@@ -55,7 +55,7 @@ Here's a small introduction video that shows how EasyData works:
 
 ## Getting Started
 
-First of all, to test EasyData you can open and run one of the [sample projects](https://github.com/korzh/EasyData/tree/master/samples) available in this repository.
+First of all, to test EasyData you can open and run one of the [sample projects](https://github.com/KorzhCom/EasyData/tree/master/samples) available in this repository.
 
 Installing EasyData to your project takes the following three simple steps:
 

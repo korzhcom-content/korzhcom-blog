@@ -51,9 +51,9 @@ Today, before you actually can learn Java itself, you first need to understand l
 Otherwise, you may appear in a situation when you at first have to pay Oracle a couple of thousands of dollars for the licensing before delivering your work to the customer.
 Therefore, first, carefully study what Oracle JDK is and how it differs from Oracle Open JDK.
 And how they both differ from the community-led AdoptOpenJDK.
-What is Binary Code License and how much rights you have with [GPLv2+CPE license](http://openjdk.java.net/legal/gplv2+ce.html).
-Several official FAQs seem to explain the situation with licensing (one on [Oracle’s site](https://www.oracle.com/technetwork/java/javase/overview/oracle-jdk-faqs.html)
-and another one on [Java.com](https://java.com/en/download/faq/distribution.xml)) but make it even more confusing.
+What is Binary Code License and how much rights you have with [GPLv2+CPE license](https://openjdk.org/legal/gplv2+ce.html).
+Several official FAQs seem to explain the situation with licensing (one on [Oracle’s site](https://www.oracle.com/java/technologies/javase/jdk-faqs.html)
+and another one on [Java.com](https://www.java.com/en/download/help/distribution.html)) but make it even more confusing.
 In addition, you can easily find a bunch of blog posts, queries on Quora (like "Is Java still free"), and even videos on this topic.
 
 The question is: do you really want to deal with all this?
@@ -89,7 +89,7 @@ as .NET was then fully controlled by Microsoft and ran only on Windows.
 __This situation has completely changed in the last few years.__
 
 The tables have turned, and now Java is becoming more closed off under Oracle guidance, while the approach of Microsoft is quite the opposite.
-.NET now is an [open-source platform with no licensing costs](https://dotnet.microsoft.com/platform/free).
+.NET now is an [open-source platform with no licensing costs](https://dotnet.microsoft.com/en-us/platform/free).
 They claim freedom for developers as one of the platform’s core values.
 For the time being, Microsoft seems to practice what they preach.
 
@@ -102,12 +102,12 @@ The .NET framework (and its Core edition in particular) allow you to develop alm
 be it an enterprise-level web app, desktop or mobile software, gaming project, or even an IoT service or an AI solution.
 
 
-With the advent of the WebAssembly technology and [Blazor framework](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor),
+With the advent of the WebAssembly technology and [Blazor framework](https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor),
 .NET can be used even for building client-side applications running in a browser — web apps where both client and server-side code is written in C#, thus eliminating the need to use JavaScript.
 
 ![.NET 5 application models](dotnet-application-models.png)
 
-Source: https://dotnet.microsoft.com/learn/dotnet/what-is-dotnet
+Source: https://dotnet.microsoft.com/en-us/learn/dotnet/what-is-dotnet
 
 
 ### 3. Quick progress and regular updates
@@ -119,7 +119,7 @@ Since the initial release of .NET Core back in 2016, we have received a major up
 
 In November 2020 Microsoft plans to release another big update to the platform — .NET 5.
 It is supposed to take the best of the previous versions and become a united platform for all the development tasks.
-Moreover, at its annual conference in 2019 Microsoft introduced [a roadmap for the .NET platform](https://medium.com/capgemini-dynamics-365-team/future-of-net-net-5-microsoft-build-2019-from-a-net-developer-point-of-view-7a1158fb0691)
+Moreover, at its annual conference in 2019 Microsoft introduced [a roadmap for the .NET platform](https://medium.com/capgemini-microsoft-team/future-of-net-net-5-microsoft-build-2019-from-a-net-developer-point-of-view-7a1158fb0691)
 that gives a clear understanding of what to expect and when.
 
 ![.NET Schedule](dotnet_schedule.png)
