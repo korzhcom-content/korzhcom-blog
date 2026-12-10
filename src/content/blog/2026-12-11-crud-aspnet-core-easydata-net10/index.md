@@ -6,6 +6,8 @@ date: 2026-12-11
 authors: [korzh]
 tags: [ASP-NET-CORE, ENTITY-FRAMEWORK, CRUD, EASYDATA]
 product: easyquery
+image: ./cover.png
+imageAlt: Data tables in several skins (light, warm and dark), an edit form, a bar and line chart, a donut chart and a row of skin color swatches
 ---
 
 Every line-of-business app needs the same thing at some point: pages where someone can list, search, add, edit and delete the rows of a dozen tables. Nobody wants to write them, scaffolding gives you a pile of files per entity that drift away from the model, and the result still has no paging or search. In 2021 we wrote about [EasyData](https://github.com/KorzhCom/EasyData), our open-source library that builds those pages from your `DbContext` at runtime. That post targeted EasyData 1.2.2 on .NET Core 3.1 and .NET 5. EasyData 1.7.0 came out on December 4, 2026, with .NET 11 support and a supported way to make the generated pages look like the rest of your app: skins. This is the up-to-date version of that post.
