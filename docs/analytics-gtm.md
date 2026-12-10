@@ -16,7 +16,7 @@ blog page ──dataLayer.push──▶ GTM container GTM-KWL8N67 ──GA4 Even
 
 - **The blog loads the korzh.com GTM container `GTM-KWL8N67`.** The snippet is in `src/components/Analytics.astro`. It is in production builds only (Netlify, korzh.com), not in `npm run dev`.
 - **Page views** go to GA4 through the container's existing Google tag, the same as on the rest of korzh.com.
-- **Blog events** are pushed to `window.dataLayer` by `src/scripts/site.ts`. In GTM, **one trigger** catches them all, and **one GA4 Event tag** forwards each to GA4 under its own name, with its parameters.
+- **Blog events** are pushed to `window.dataLayer` by `src/scripts/site.ts`. In GTM, **one trigger** catches them all, and **one GA4 Event tag** forwards each to GA4 under its own name, with its parameters. GTM remembers every value pushed to the dataLayer, so `track()` clears the parameters of the other events (the `FIELDS` list in `site.ts`) on each push; without that, a `cta_click` would also carry the `promo_id` of an earlier `promo_click`.
 - **Outbound clicks** (demo.korzh.com, GitHub and other sites) are not sent by the blog. GA4 records them itself, as the `click` event of enhanced measurement.
 
 ### Events the blog sends
@@ -160,7 +160,7 @@ Each event fills only the parameters it has; the rest stay empty, which is fine.
 - Code: add `data-cta="<id>"` to the link, for example `data-cta="footer"`. `site.ts` sends `cta_click` for every `a[data-cta]`. Add the value to the `cta_id` rows in Part 1.
 
 **A new event**, for example `newsletter_signup` with a parameter `form_slot`:
-1. **Code:** push it with `track("newsletter_signup", { form_slot: "end-of-article" })` in `src/scripts/site.ts`. Then list it in the comment in `src/components/Analytics.astro` and in the event table in Part 1.
+1. **Code:** push it with `track("newsletter_signup", { form_slot: "end-of-article" })` in `src/scripts/site.ts`, and add `form_slot` to the `FIELDS` list there so that other events clear it. Then list it in the comment in `src/components/Analytics.astro` and in the event table in Part 1.
 2. **GA4:** if `form_slot` should be usable in reports, create a custom dimension for it (A3). If the event is a conversion, add it as a key event (A4).
 3. **GTM, variable:** create `DLV - form_slot` (A6).
 4. **GTM, trigger:** open `CE - blog events` and add the name to the regex:
