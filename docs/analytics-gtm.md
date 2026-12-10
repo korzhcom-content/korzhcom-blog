@@ -34,11 +34,12 @@ blog page ──dataLayer.push──▶ GTM container GTM-KWL8N67 ──GA4 Even
 | Parameter | Value | Meaning |
 |---|---|---|
 | `promo_id` | `eq-try` | The EasyQuery promo. |
+| | `ersk-start` | The EasyReport Starter Kit promo (list pages only). |
 | | `loc-intro` | The Localizer promo. Each promo's `id` in `src/data/promos.mjs`. |
 | `promo_slot` | `rail` | Right column of a post, desktop (1080px and wider). |
 | | `inline` | Card after the article's introduction, below 1080px. |
 | | `next-steps` | "Next steps" box at the end of a post. |
-| | `list` | Wide card on the list pages. |
+| | `list` | Wide card on the list pages: one of the `listPromos` in `promos.mjs`, picked at random on each page view. |
 | `cta_id` | `header` | "Try EasyQuery" in the top bar. |
 | | `mobile-menu` | "Try EasyQuery" in the phone menu (☰). |
 | `search_term` | What the visitor typed, trimmed | |
