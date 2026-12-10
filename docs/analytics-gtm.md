@@ -105,9 +105,12 @@ Section A is the first setup, and also how to rebuild the configuration if it is
 - **Event parameter:** for example `promo_id`. Type it in if it isn't in the list yet.
 - **Save**
 
-**A4. Create the key events.** Go to Admin → **Data display → Events**, open the **Key events** tab at the top and click **New key event**. Enter `promo_click` and **Save**. Do the same for `cta_click`.
+**A4. Mark the key events — after publishing.** GA4 lets you mark a custom event as a key event only once it has received it, so do this step after D:
+1. On the live blog, open a post, click the button in the EasyQuery promo card, then click **Try EasyQuery** in the header.
+2. Wait until `promo_click` and `cta_click` appear in Admin → **Data display → Events** (the *Recent events* tab). **Reports → Realtime** shows them within minutes; the Events list can take up to 24 hours.
+3. Click the star (☆, *Mark as key event*) on both rows. Leave the default value unset and the counting method at *once per event*.
 
-If there is no **Key events** tab, mark them in the event list instead. On the **Recent events** tab, click the star (☆, *Mark as key event*) on the `promo_click` and `cta_click` rows. A row appears only after GA4 has received the event once. In that case, do this step after publishing (D), once the events show up, usually within 24 hours.
+Don't use **New key event** for these. If it asks you to *choose how to create an event*, with `page_view` and a URL, that is the flow for creating a new, derived event. Cancel it.
 
 #### In GTM (tagmanager.google.com, container GTM-KWL8N67)
 
@@ -144,7 +147,7 @@ If there is no **Key events** tab, mark them in the event list instead. On the *
 
 Each event fills only the parameters it has; the rest stay empty, which is fine.
 
-**A9.** Test (section C), then publish (section D).
+**A9.** Test (section C), publish (section D), then mark the key events (A4).
 
 ### B. Common changes
 
