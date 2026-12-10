@@ -29,7 +29,7 @@ Let's figure out how to do it.
 
 ## Solution
 
-Here we guess you are already familiar with the claims and [claims-based approach](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/claims) for authorization used in ASP.NET Core Identity. If not - please read [ASP.NET Core Security](https://docs.microsoft.com/en-us/aspnet/core/security/) article first.
+Here we guess you are already familiar with the claims and [claims-based approach](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/claims) for authorization used in ASP.NET Core Identity. If not - please read [ASP.NET Core Security](https://learn.microsoft.com/en-us/aspnet/core/security/) article first.
 
 To achieve our goal we need to do 2 things:
 
