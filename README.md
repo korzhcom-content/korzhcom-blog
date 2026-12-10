@@ -35,7 +35,6 @@ draft: false
 
 Text. Don't repeat the cover image in the body.
 ```
-
 - Code blocks are rendered by Expressive Code: ```` ```csharp title="Program.cs" ```` adds a file name.
 - The promos come from `src/data/promos.mjs`. The side rail, the inline block before the first `##`
   heading and the "Next steps" box are added automatically from `product`; nothing goes in the text.

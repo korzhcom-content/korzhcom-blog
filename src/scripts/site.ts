@@ -3,8 +3,13 @@
 
 type DL = Record<string, unknown>;
 const w = window as unknown as { dataLayer?: DL[] };
+// GTM keeps every key pushed to the dataLayer until it is overwritten, so each
+// push clears the fields of the other events; otherwise a cta_click would still
+// carry the promo_id of an earlier promo_click.
+const FIELDS = ["promo_id", "promo_slot", "search_term", "search_results", "link_url", "cta_id"];
 function track(event: string, data: DL) {
-    (w.dataLayer = w.dataLayer || []).push({ event, ...data });
+    const cleared: DL = Object.fromEntries(FIELDS.map((k) => [k, undefined]));
+    (w.dataLayer = w.dataLayer || []).push({ event, ...cleared, ...data });
 }
 
 const root = document.documentElement;
