@@ -38,7 +38,7 @@ The default ASP.NET Core project template contains only the following one line o
         }
 ```
 
-It just saves in the class property the [configuration object](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-3.1)
+It just saves in the class property the [configuration object](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-3.1)
 passed here by the DI container, so we can use it in other methods.
 In the [first article](/blog/asp-net-core-project-structure-explained-part-1/),
 we have already considered the configuration mechanism used in ASP.NET Core applications.
@@ -76,7 +76,7 @@ So, there are only three calls there: `AddDbContext`, `AddDefaultIdentity`, and 
 
 #### AddDbContext
 
-This method is provided by the [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core/) framework. It registers and configures our database context. The `Action`delegate passed in the parameter allows us to define the parameters of this DbContext. For example, with `UseSqlServer` call, we tell our DbContext to use a particular type of connection (`SqlConnection`) with a particular connection string. The connection string itself is taken from the configuration so it can be easily changed in Development or Production environments. You can find the default connection string in the `appsettings.json` configuration file, which we already analyzed in the [first article](/blog/asp-net-core-project-structure-explained-part-1/).
+This method is provided by the [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/) framework. It registers and configures our database context. The `Action`delegate passed in the parameter allows us to define the parameters of this DbContext. For example, with `UseSqlServer` call, we tell our DbContext to use a particular type of connection (`SqlConnection`) with a particular connection string. The connection string itself is taken from the configuration so it can be easily changed in Development or Production environments. You can find the default connection string in the `appsettings.json` configuration file, which we already analyzed in the [first article](/blog/asp-net-core-project-structure-explained-part-1/).
 
 ##### A few words about the “Builder” pattern
 

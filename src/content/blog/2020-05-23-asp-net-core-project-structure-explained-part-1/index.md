@@ -89,7 +89,7 @@ There are four main folders inside this node:
 Please note that analyzers work only at compile time and do not affect your resulting application.
 
 * __Frameworks__    
-  This folder contains a list of frameworks your project depends on. This information is important if you [publish your web app as a runtime-dependent](https://docs.microsoft.com/en-us/dotnet/core/deploying/) (as opposed to a self-contained one). In this case, all the frameworks listed here must be installed on the server where you will run your app.
+  This folder contains a list of frameworks your project depends on. This information is important if you [publish your web app as a runtime-dependent](https://learn.microsoft.com/en-us/dotnet/core/deploying/) (as opposed to a self-contained one). In this case, all the frameworks listed here must be installed on the server where you will run your app.
 
 > NB: You can use `dotnet --info` console command to check the list of installed frameworks.*
 
@@ -128,7 +128,7 @@ In this case, you can use the Scaffold command and add the necessary files to yo
 
 As in the previous case, this folder appears in our new project because of the “Authentication Type” option that was turned on at the beginning.
 
-By default, all user-related information (users, their roles, claims, etc.) is stored in a database accessed with [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core/) ORM (object-relational mapping) framework. If you are not familiar with EF Core, you can find a lot of tutorials on [Microsoft Docs](https://docs.microsoft.com/en-us/ef/core/get-started/).
+By default, all user-related information (users, their roles, claims, etc.) is stored in a database accessed with [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/) ORM (object-relational mapping) framework. If you are not familiar with EF Core, you can find a lot of tutorials on [Microsoft Docs](https://learn.microsoft.com/en-us/ef/core/get-started/).
 
 The “Data” folder contains your DB context class named “ApplicationDbContext.” This class is derived from the “IdentityDbContext” class defined in the “Microsoft.AspNetCore.Identity.EntityFrameworkCore” assembly, and it includes all DB sets (tables) necessary to store user-related information.
 
@@ -138,7 +138,7 @@ Additionally, the “Data” folder also includes “Migrations” sub-folder wi
 
 ### 7. Pages
 
-This folder contains all pages (forms) of your web applications. ASP.NET Core has two default approaches for content rendering: MVC (Model View Controller) and [Razor Pages](https://docs.microsoft.com/en-us/aspnet/core/razor-pages) (which is, actually, a kind of MVC, where each controller and the corresponding view are stored together). Both approaches use [Razor syntax](https://docs.microsoft.com/en-us/aspnet/core/mvc/views/razor) that you can think of as HTML + C#.
+This folder contains all pages (forms) of your web applications. ASP.NET Core has two default approaches for content rendering: MVC (Model View Controller) and [Razor Pages](https://learn.microsoft.com/en-us/aspnet/core/razor-pages) (which is, actually, a kind of MVC, where each controller and the corresponding view are stored together). Both approaches use [Razor syntax](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor) that you can think of as HTML + C#.
 
 Each Razor page is represented by a “.cshtml” file. The code related to it is stored in a so-called “code-behind” file with the same name and a “.cshtml.cs” extension.
 
@@ -154,7 +154,7 @@ Now, when we’ve looked over all the main folders created with the default ASP.
 
 This file defines the “Program” class with one static method, “Main,” which is the entry point of your web application.
 
-The only purpose of this method is to define the [host](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/?view=aspnetcore-3.1#host) and then pass the control to the Startup class. For more information about the default host builder, look at an article about [Generic Host](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host) on Microsoft’s Docs.
+The only purpose of this method is to define the [host](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/?view=aspnetcore-3.1#host) and then pass the control to the Startup class. For more information about the default host builder, look at an article about [Generic Host](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host) on Microsoft’s Docs.
 
 #### application.settings
 
@@ -168,7 +168,7 @@ The different levels of hierarchy are separated by the colon (`:`) symbol.
 
 By default, in addition to “application.settings”, the ASP.NET Core template also includes an “application.Development.settings” file.
 The settings defined in this file are loaded only into the Development environment and are not available in production.
-To learn more about the “.settings” files and configuration in ASP.NET Core projects in general, please read [this article](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/) on Microsoft’s Docs.
+To learn more about the “.settings” files and configuration in ASP.NET Core projects in general, please read [this article](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/) on Microsoft’s Docs.
 
 #### Startup.cs
 
@@ -176,10 +176,10 @@ This is the final part of the ASP.NET Core project’s structure. The “Startup
 
 * It performs all initialization tasks (setting application-wide constants, DB seeding, migrations, etc.).
 
-* It registers all services used in this project in the [DI (dependency injection) container](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection).
+* It registers all services used in this project in the [DI (dependency injection) container](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection).
 
-* It defines the [middleware pipeline](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) of your web-application.
+* It defines the [middleware pipeline](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) of your web-application.
 
 This class contains a lot of code (as for a project that has just been created) from the beginning and will become even bigger when you start adding new features to your application.
 
-We will take a look at it in more detail in the [next article](asp-net-core-project-structure-explained-part2).
+We will take a look at it in more detail in the [next article](/blog/asp-net-core-project-structure-explained-part2/).
