@@ -2,10 +2,14 @@
 import PostCard from "./PostCard.astro";
 import Promo from "./Promo.astro";
 import Pager from "./Pager.astro";
-import { listPromo } from "../data/promos.mjs";
+import { listPromos } from "../data/promos.mjs";
 import { featuredTags, tagLabel, tagSlug } from "../data/tags";
 import { url } from "../lib/url";
 import type { Post } from "../lib/posts";
+
+// Shows one list-page promo at random; runs while the page is parsed, before site.ts, so the
+// hidden cards are never observed for promo_view.
+const ROTATE = `(function(){var c=document.currentScript.parentElement.querySelectorAll(":scope > .promo-wide");var n=Math.floor(Math.random()*c.length);c.forEach(function(e,i){e.hidden=i!==n;});})();`;
 
 interface Props {
     posts: Post[]; // the posts on this page
@@ -61,7 +65,12 @@ const others = rest.slice(3);
     </div>
     <div class="card-grid">
         {firstRow.map((p) => <PostCard post={p} />)}
-        {current === 1 && rest.length > 3 && <Promo product={listPromo} variant="wide" />}
+        {current === 1 && rest.length > 3 && (
+            <>
+                {listPromos.map((id, i) => <Promo product={id} variant="wide" hidden={i > 0} />)}
+                <script is:inline set:html={ROTATE} />
+            </>
+        )}
         {others.map((p) => <PostCard post={p} />)}
     </div>
 

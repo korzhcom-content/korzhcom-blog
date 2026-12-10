@@ -42,10 +42,25 @@ export const promos = {
         secondary: { label: "or read the docs", url: "https://korzh.com/localizer/docs" },
         nextSteps: null,
     },
+    ersk: {
+        id: "ersk-start",
+        product: "EasyReport Starter Kit",
+        mark: "ER",
+        headline: "Start your reporting app from a ready solution",
+        body: "An ASP.NET Core solution template with report management, charts and pivot tables, user roles and scheduled reports. The Community edition is free.",
+        inlineTitle: "EasyReport Starter Kit: ad-hoc reporting for ASP.NET Core",
+        inlineBody: "A solution template built on EasyQuery. Live demo, free Community edition.",
+        cta: "Learn about ERSK",
+        url: "https://korzh.com/easy-report-starter-kit",
+        secondary: { label: "or see the live demo", url: "https://easy.report" },
+        nextSteps: null,
+    },
 };
 
-// The wide card on the list pages, chosen at build time (not rotated by a timer).
-export const listPromo = "localizer";
+// The wide card on the list pages: one of these, picked at random on each page view by a small
+// inline script in BlogList.astro (all are in the HTML; the others stay hidden, so they send no
+// promo_view). Without JavaScript the first one shows.
+export const listPromos = ["easyquery", "ersk", "localizer"];
 
 export function promoFor(product) {
     return promos[product] || promos[defaultProduct];

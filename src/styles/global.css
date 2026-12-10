@@ -321,6 +321,7 @@ a:hover { text-decoration-thickness: 2px; }
 .promo-wide p { margin: 0; color: #e5e7f5; max-width: 60ch; }
 .promo-wide .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .promo-wide .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .5); }
+.promo-wide[hidden] { display: none; }
 @media (max-width: 760px) { .promo-wide { grid-template-columns: 1fr; padding: 22px; } }
 
 .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
