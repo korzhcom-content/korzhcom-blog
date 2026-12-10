@@ -6,8 +6,9 @@ import { url } from "../lib/url";
 interface Props {
     product?: string;
     variant: "rail" | "wide";
+    hidden?: boolean;
 }
-const { product, variant } = Astro.props;
+const { product, variant, hidden } = Astro.props;
 const p = promoFor(product);
 const slot = variant === "rail" ? "rail" : "list";
 ---
@@ -23,7 +24,7 @@ const slot = variant === "rail" ? "rail" : "list";
         {p.secondary && <a class="more" href={p.secondary.url}>{p.secondary.label}</a>}
     </aside>
 ) : (
-    <aside class="promo-wide" aria-label="Product" data-pagefind-ignore data-promo={p.id} data-slot={slot}>
+    <aside class="promo-wide" aria-label="Product" hidden={hidden} data-pagefind-ignore data-promo={p.id} data-slot={slot}>
         <div>
             <span class="eyebrow">Our product</span>
             <h3>{p.product}: {p.headline.charAt(0).toLowerCase() + p.headline.slice(1)}</h3>
