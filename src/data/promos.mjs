@@ -20,8 +20,8 @@ export const promos = {
         url: "https://korzh.com/easyquery",
         secondary: { label: "or see the live demo", url: "https://demo.korzh.com/advanced-search" },
         nextSteps: {
-            title: "Try it on your own data",
-            body: "Pick the way that suits you.",
+            title: "Try EasyQuery on your own data",
+            body: "EasyQuery lets your users build their own queries and reports in your .NET app. Pick the way to try it:",
             items: [
                 { title: "See it live", text: "Demos on a sample database, no sign-up.", url: "https://demo.korzh.com/advanced-search" },
                 { title: "Run a sample", text: "One sample repository per platform, on GitHub.", url: "https://github.com/easyquery" },
