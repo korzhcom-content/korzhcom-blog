@@ -8,6 +8,8 @@ product: easyquery
 image: ./db-objects-01.jpg
 ---
 
+> __Update, December 2026:__ this post was written for EasyData 1.2.2 on .NET Core 3.1 and .NET 5. For EasyData 1.7 on .NET 8, 10 and 11, read [CRUD in ASP.NET Core with EasyData 1.7: .NET 11 and skins](/blog/crud-aspnet-core-easydata-net10/).
+
 > Implementing CRUD operations in your ASP.NET Core application can be a very tedious and time-consuming task.
 EasyData helps to add all necessary functionality (and even more) in a matter of minutes.
 
