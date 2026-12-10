@@ -69,7 +69,7 @@ Promo links also carry UTM tags (`utm_source=blog`, `utm_medium=promo`, `utm_cam
 | | Promo slot | Scope Event, parameter `promo_slot` |
 | | CTA ID | Scope Event, parameter `cta_id` |
 | | Search results | Scope Event, parameter `search_results` |
-| Key events | `promo_click`, `cta_click` | The blog → product steps |
+| Data display → Events → Key events | `promo_click`, `cta_click` | Marked as key events: the blog → product steps |
 | Data streams → web stream → Enhanced measurement | Outbound clicks | On |
 
 `search_term` needs no custom dimension: GA4 has a built-in "Search term" dimension for the recommended `search` event.
@@ -105,7 +105,9 @@ Section A is the first setup, and also how to rebuild the configuration if it is
 - **Event parameter:** for example `promo_id`. Type it in if it isn't in the list yet.
 - **Save**
 
-**A4. Create the key events.** Go to Admin → **Data display → Key events → New key event**. Enter `promo_click` and **Save**. Do the same for `cta_click`.
+**A4. Create the key events.** Go to Admin → **Data display → Events**, open the **Key events** tab at the top and click **New key event**. Enter `promo_click` and **Save**. Do the same for `cta_click`.
+
+If there is no **Key events** tab, mark them in the event list instead. On the **Recent events** tab, click the star (☆, *Mark as key event*) on the `promo_click` and `cta_click` rows. A row appears only after GA4 has received the event once. In that case, do this step after publishing (D), once the events show up, usually within 24 hours.
 
 #### In GTM (tagmanager.google.com, container GTM-KWL8N67)
 
