@@ -1,8 +1,9 @@
 /* Korzh.com Blog — global styles.
    Tokens follow korzh.com: system font stack, brand blue #468cff, the product-page
    hero gradient (60deg #2d2a6c → #7980b5) and the navy footer #172b4d.
-   The design and its decisions: docs/plans/2026-12-07-blog-modernization.md, section 2.6,
-   in the EasyQuery.All repository. */
+   The design and its decisions: section 2.6 of the blog modernization plan, removed from
+   the EasyQuery.All repository on 2026-12-21; read it there with
+   git show 07b459e:docs/plans/2026-12-07-blog-modernization.md */
 
 :root {
     --brand: #468cff;
